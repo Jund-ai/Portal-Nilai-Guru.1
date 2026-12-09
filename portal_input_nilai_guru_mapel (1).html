@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#312e81" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nilai Mapel" />
+  <meta name="application-name" content="Portal Guru Mapel" />
+  <title>Portal Input Nilai Guru Mapel - E-RAPOR GEMA</title>
+
+  <!-- Manifest PWA Dinamis agar dapat dipasang ke Layar Utama HP Android -->
+  <link id="portal-manifest" rel="manifest" href="" />
+
+  <!-- Favicon & Ikon Pintasan Transparan -->
+  <link id="portal-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M24 14h52l22 22v66a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z' fill='url(%23g)'/%3E%3Cpath d='M76 14v22h22' fill='%23a5b4fc'/%3E%3Crect x='28' y='48' width='48' height='8' rx='4' fill='%23ffffff'/%3E%3Crect x='28' y='64' width='34' height='8' rx='4' fill='%23e0e7ff'/%3E%3Ccircle cx='86' cy='86' r='22' fill='%2310b981'/%3E%3Cpath d='M76 86l7 7 14-14' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="portal-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M24 14h52l22 22v66a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z' fill='url(%23g)'/%3E%3Cpath d='M76 14v22h22' fill='%23a5b4fc'/%3E%3Crect x='28' y='48' width='48' height='8' rx='4' fill='%23ffffff'/%3E%3Crect x='28' y='64' width='34' height='8' rx='4' fill='%23e0e7ff'/%3E%3Ccircle cx='86' cy='86' r='22' fill='%2310b981'/%3E%3Cpath d='M76 86l7 7 14-14' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      font-family: 'Inter', sans-serif;
+      width: 100%;
+      max-width: 100vw;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    input, textarea, select {
+      user-select: text;
+      font-size: 16px !important;
+    }
+    @media (min-width: 640px) {
+      input, textarea, select {
+        font-size: 0.875rem !important;
+      }
+    }
+    .app-fixed-chrome {
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+    .app-scroll-region {
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    .safe-bottom-bar {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+    .logo-transparent {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
+    }
+    .logo-blend-clean {
+      mix-blend-mode: multiply;
+    }
+    @keyframes slideUpDrawer {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-sheet-up {
+      animation: slideUpDrawer 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-100/80 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800 fixed inset-0 w-full h-full overflow-hidden flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- BILAH ATAS APLIKASI (HEADER ANDROID & DESKTOP)                        -->
+  <!-- ===================================================================== -->
+  <header class="shrink-0 z-30 bg-gradient-to-r from-indigo-900 via-indigo-800 to-sky-800 text-white shadow-md app-fixed-chrome">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Tombol Buka Sidebar Drawer di HP Android -->
+        <button type="button" id="btn-mobile-drawer" onclick="openMobileDrawer()" class="hidden lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white shrink-0 transition" aria-label="Buka Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+
+        <!-- Logo Header Besar Tanpa Kotak/Background Putih -->
+        <div id="header-app-icon" class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0">
+          <svg class="w-12 h-12 sm:w-14 sm:h-14 logo-transparent" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 14h52l22 22v66a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="#6366f1"/>
+            <path d="M76 14v22h22" fill="#c7d2fe"/>
+            <rect x="28" y="48" width="48" height="8" rx="4" fill="#ffffff"/>
+            <rect x="28" y="64" width="34" height="8" rx="4" fill="#e0e7ff"/>
+            <circle cx="86" cy="86" r="22" fill="#10b981"/>
+            <path d="M76 86l7 7 14-14" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-extrabold text-white text-sm sm:text-lg tracking-tight truncate">PORTAL GURU MAPEL</h1>
+            <span class="hidden md:inline-block px-2 py-0.5 rounded-full bg-white/15 text-sky-100 text-[11px] font-bold">E-RAPOR GEMA</span>
+          </div>
+          <p id="header-school-name" class="text-xs text-indigo-100/90 truncate">Sistem Penilaian Kurikulum Merdeka</p>
+        </div>
+      </div>
+
+      <!-- Aksi Kanan Header -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btn-header-install" onclick="openInstallGuideModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs font-bold transition" title="Pasang aplikasi ke Layar Utama HP Android">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+          </svg>
+          <span class="hidden sm:inline">Pasang Android</span>
+        </button>
+
+        <button type="button" id="btn-reload-cloud" onclick="loadDataFromCloud(true)" class="hidden inline-flex items-center gap-1.5 p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-300/30 text-emerald-100 text-xs font-bold transition" title="Sinkronkan ulang data dari Google Sheets">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          <span class="hidden md:inline">Sinkron</span>
+        </button>
+
+        <button type="button" id="btn-lock-portal" onclick="lockPortalSession()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-300/30 text-rose-100 text-xs font-bold transition" title="Keluar & Kunci Portal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+          </svg>
+          <span class="hidden sm:inline">Keluar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. TAMPILAN AWAL (HANYA MASUKAN KATA SANDI)                           -->
+  <!-- ===================================================================== -->
+  <main id="login-screen" class="flex-1 w-full overflow-hidden app-fixed-chrome flex flex-col items-center justify-center px-4 py-4">
+    <div class="w-full max-w-md space-y-4">
+
+      <!-- Banner Peringatan jika dibuka di dalam browser WA/IG -->
+      <div id="inapp-browser-warning" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1.5 shadow-xs">
+        <div class="font-bold flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span>Buka di Google Chrome untuk Memasang di HP</span>
+        </div>
+        <p class="leading-relaxed text-amber-800">Anda membuka halaman ini melalui peramban dalam aplikasi. Ketuk menu <strong>titik tiga (⋮)</strong> lalu pilih <strong>"Buka di Chrome"</strong> agar aplikasi dapat dipasang ke layar utama Android.</p>
+      </div>
+
+      <!-- Kartu Masuk Utama -->
+      <section class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xl shadow-slate-200/60 text-center space-y-5">
+        <!-- Logo Utama Besar Tanpa Background Putih -->
+        <div id="login-logo-container" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto flex items-center justify-center">
+          <svg class="w-24 h-24 sm:w-28 sm:h-28 logo-transparent" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="loginLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4f46e5"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 14h52l22 22v66a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="url(#loginLogoGrad)"/>
+            <path d="M76 14v22h22" fill="#a5b4fc"/>
+            <rect x="28" y="48" width="48" height="8" rx="4" fill="#ffffff"/>
+            <rect x="28" y="64" width="34" height="8" rx="4" fill="#e0e7ff"/>
+            <circle cx="86" cy="86" r="22" fill="#10b981"/>
+            <path d="M76 86l7 7 14-14" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="space-y-1.5">
+          <div id="server-ready-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="server-ready-text">Siap Terhubung ke Server Sekolah</span>
+          </div>
+          <h2 class="font-display font-extrabold text-slate-900 text-xl sm:text-2xl">Masuk Portal Guru Mapel</h2>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            Masukkan <strong>Kata Sandi / PIN Sekolah</strong> untuk membuka beranda sekolah dan input nilai siswa.
+          </p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); submitLoginForm();" class="space-y-4 text-left">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="landing-pin" class="text-xs font-bold text-slate-700">Kata Sandi / PIN Sekolah</label>
+              <button type="button" onclick="toggleQuickKeypad()" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800">
+                Keypad Angka
+              </button>
+            </div>
+            <div class="relative">
+              <input type="password" id="landing-pin" required autocomplete="current-password" placeholder="••••••"
+                class="w-full pl-4 pr-12 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 bg-slate-50/60 focus:bg-white text-center text-lg font-extrabold tracking-[0.25em] text-slate-900 outline-none transition" />
+              <button type="button" onclick="togglePasswordVisibility('landing-pin')" class="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 rounded-xl text-slate-400 hover:text-slate-700" title="Tampilkan / Sembunyikan Sandi">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </button>
+            </div>
+            <p id="login-error-msg" class="hidden text-xs font-semibold text-rose-600 mt-2 text-center bg-rose-50 py-2 px-3 rounded-xl border border-rose-200"></p>
+          </div>
+
+          <!-- Keypad Angka Sentuh Opsional untuk HP Android -->
+          <div id="touch-keypad-box" class="hidden grid grid-cols-3 gap-2 pt-1">
+            <button type="button" onclick="appendPinDigit('1')" class="py-3 rounded-xl bg-slate-100 active:bg-indigo-100 font-display font-extrabold text-base text-slate-800">1</button>
+            <button type="button" onclick="appendPinDigit('2')" class="py-3 rounded-xl bg-slate-100 active:bg-indigo-100 font-display font-extrabold text-base text-slate-800">2</button>
+            <button type="button" onclick="appendPinDigit('3')" class="py-3 rounded-xl bg-slate-100 active:bg-indigo-100 font-display font-extrabold text-base text-slate-800">3</button>
+            <button type="button" onclick="appendPinDigit('4')" class="py-3 rounded-xl bg-slate-100 active:bg-indigo-100 font-display font-extrabold text-base text-slate-800">4</button>
+            <button type="button" onclick="appendPinDigit('5')" class="py-3 rounded-xl bg-slate-100 active:bg-indigo-100 font-display font-extrabold text-base text-slate-800">5</button>
+            <button type="button" onclick="appendPinDigit('6')" class="py-3 rounded-xl bg-slate-100 active:bg-indigo-100 font-display font-extrabold text-base text-slate-800">6</button>
+            <button type="button" onclick="appendPinDigit('7')" class="py-3 rounded-xl bg-slate-100 active:bg-indigo-100 font-display font-extrabold text-base text-slate-800">7</button>
+            <button type="button" onclick="appendPinDigit('8')" class="py-3 rounded-xl bg-slate-100 active:bg-indigo-100 font-display font-extrabold text-base text-slate-800">8</button>
+            <button type="button" onclick="appendPinDigit('9')" class="py-3 rounded-xl bg-slate-100 active:bg-indigo-100 font-display font-extrabold text-base text-slate-800">9</button>
+            <button type="button" onclick="clearPinInput()" class="py-3 rounded-xl bg-rose-50 active:bg-rose-100 font-bold text-xs text-rose-600">Hapus</button>
+            <button type="button" onclick="appendPinDigit('0')" class="py-3 rounded-xl bg-slate-100 active:bg-indigo-100 font-display font-extrabold text-base text-slate-800">0</button>
+            <button type="button" onclick="backspacePinDigit()" class="py-3 rounded-xl bg-slate-200 active:bg-slate-300 font-bold text-xs text-slate-700">⌫</button>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 active:scale-[0.99] text-white text-sm font-extrabold tracking-wide transition shadow-lg shadow-indigo-200 flex items-center justify-center gap-2">
+            <span>Masuk ke Aplikasi</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Pemberitahuan hanya muncul jika URL server sama sekali belum tertanam -->
+        <div id="missing-url-hint" class="hidden pt-3 border-t border-slate-100 text-center space-y-2">
+          <p class="text-[11px] text-amber-700 font-medium">Server Google Apps Script belum tertanam di perangkat ini.</p>
+          <button type="button" onclick="openSetupServerModal()" class="text-xs font-bold text-indigo-600 hover:underline">
+            Atur Link Google Apps Script Sekarang
+          </button>
+        </div>
+
+        <!-- Opsi ganti link server jika PIN ditolak karena URL berbeda -->
+        <div id="change-url-footer" class="pt-2 border-t border-slate-100 text-center">
+          <button type="button" onclick="openSetupServerModal()" class="text-[11px] font-semibold text-slate-400 hover:text-indigo-600 transition">
+            Ganti Link Google Apps Script
+          </button>
+        </div>
+      </section>
+
+      <!-- Banner Instalasi Android di Halaman Awal -->
+      <div id="login-android-banner" class="bg-white/90 rounded-2xl border border-slate-200/80 p-3.5 flex items-center justify-between gap-3 shadow-xs">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-900 truncate">Pasang sebagai Aplikasi Android</div>
+            <div class="text-[11px] text-slate-500 truncate">Akses cepat langsung dari Layar Utama HP</div>
+          </div>
+        </div>
+        <button type="button" onclick="openInstallGuideModal()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0 transition">
+          Pasang
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 2. AREA UTAMA APLIKASI (SIDEBAR KIRI + KONTEN KANAN)                   -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden flex-1 w-full min-h-0 overflow-hidden flex flex-col">
+    <div class="flex-1 min-h-0 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 sm:pt-5 flex flex-col lg:flex-row gap-5 lg:gap-6 overflow-hidden">
+
+      <!-- SIDEBAR DESKTOP (KIRI) -->
+      <aside class="hidden lg:flex flex-col w-68 shrink-0 h-fit max-h-full overflow-y-auto bg-white rounded-3xl border border-slate-200/90 p-4 shadow-xs space-y-5">
+        <!-- Identitas Sekolah di Sidebar -->
+        <div class="flex flex-col items-center text-center pb-4 border-b border-slate-100 space-y-2">
+          <div id="sidebar-logo-box" class="w-16 h-16 flex items-center justify-center">
+            <svg class="w-16 h-16 logo-transparent" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 14h52l22 22v66a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="#4f46e5"/>
+              <path d="M76 14v22h22" fill="#a5b4fc"/>
+              <rect x="28" y="48" width="48" height="8" rx="4" fill="#ffffff"/>
+              <rect x="28" y="64" width="34" height="8" rx="4" fill="#e0e7ff"/>
+              <circle cx="86" cy="86" r="22" fill="#10b981"/>
+              <path d="M76 86l7 7 14-14" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0 w-full">
+            <div id="sidebar-school-title" class="font-display font-extrabold text-slate-900 text-sm leading-snug line-clamp-2">Portal Guru Mapel</div>
+            <div id="sidebar-school-sub" class="text-[11px] text-emerald-600 font-bold mt-0.5 flex items-center justify-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Terhubung Google Sheets</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Navigasi Sidebar -->
+        <nav class="space-y-1.5" aria-label="Menu Utama">
+          <button type="button" data-nav="beranda" onclick="navigateToSection('beranda')" class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition text-left">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+            </svg>
+            <span>Beranda</span>
+          </button>
+
+          <button type="button" data-nav="materi" onclick="navigateToSection('materi')" class="sidebar-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl text-sm font-bold transition text-left">
+            <span class="flex items-center gap-3">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              </svg>
+              <span>Materi</span>
+            </span>
+            <span id="sidebar-badge-materi" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-extrabold">0</span>
+          </button>
+
+          <button type="button" data-nav="nilai" onclick="navigateToSection('nilai')" class="sidebar-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl text-sm font-bold transition text-left">
+            <span class="flex items-center gap-3">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+              </svg>
+              <span>Input Nilai</span>
+            </span>
+            <span id="sidebar-badge-nilai" class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">0/0</span>
+          </button>
+
+          <button type="button" data-nav="pengaturan" onclick="navigateToSection('pengaturan')" class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition text-left">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+
+        <!-- Ringkasan Cepat di Bawah Sidebar -->
+        <div class="pt-3 border-t border-slate-100 space-y-2">
+          <button type="button" onclick="loadDataFromCloud(true)" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            <span>Muat Ulang Data</span>
+          </button>
+          <button type="button" onclick="lockPortalSession()" class="w-full py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            <span>Kunci &amp; Keluar</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- KONTEN UTAMA KANAN -->
+      <div id="main-scroll-container" class="flex-1 min-w-0 min-h-0 w-full app-scroll-region pb-28 lg:pb-10 space-y-5">
+
+        <!-- ================================================================= -->
+        <!-- HALAMAN 1: BERANDA (PROFIL SEKOLAH, KEPSEK, WALI KELAS, SISWA)    -->
+        <!-- ================================================================= -->
+        <section id="section-beranda" class="space-y-5">
+          <!-- Kartu Profil Sekolah -->
+          <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-xs">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+              <!-- Logo Sekolah Extra Besar Tanpa Kotak/Background Putih -->
+              <div id="beranda-logo-container" class="w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center shrink-0">
+                <svg class="w-28 h-28 sm:w-32 sm:h-32 logo-transparent" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 14h52l22 22v66a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="#4f46e5"/>
+                  <path d="M76 14v22h22" fill="#a5b4fc"/>
+                  <rect x="28" y="48" width="48" height="8" rx="4" fill="#ffffff"/>
+                  <rect x="28" y="64" width="34" height="8" rx="4" fill="#e0e7ff"/>
+                  <circle cx="86" cy="86" r="22" fill="#10b981"/>
+                  <path d="M76 86l7 7 14-14" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <div class="flex-1 min-w-0 space-y-2">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">PROFIL SEKOLAH</span>
+                  <span id="beranda-npsn-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">NPSN: -</span>
+                </div>
+                <h2 id="beranda-school-name" class="font-display font-extrabold text-slate-900 text-xl sm:text-2xl leading-tight">Nama Sekolah</h2>
+                <p id="beranda-school-address" class="text-xs sm:text-sm text-slate-500 leading-relaxed">Alamat sekolah akan tampil otomatis dari Google Sheets.</p>
+
+                <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
+                  <span id="beranda-tahun-ajaran" class="px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 font-bold">Tahun Ajaran: -</span>
+                  <span id="beranda-semester-aktif" class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">Semester: -</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Kepala Sekolah & Jumlah Siswa -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Kartu Kepala Sekolah -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-xs flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Kepala Sekolah</div>
+                <h3 id="beranda-kepsek-nama" class="font-display font-extrabold text-slate-900 text-base sm:text-lg leading-snug break-words">-</h3>
+                <p id="beranda-kepsek-nip" class="text-xs text-slate-500 font-medium">NIP: -</p>
+              </div>
+            </div>
+
+            <!-- Kartu Jumlah Siswa -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-xs flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600">Jumlah Peserta Didik</div>
+                <div class="flex items-baseline gap-2">
+                  <span id="beranda-total-siswa" class="font-display font-extrabold text-slate-900 text-2xl sm:text-3xl">0</span>
+                  <span class="text-xs font-bold text-slate-500">Siswa Aktif</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span id="beranda-siswa-l" class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-700 font-bold">Laki-laki: 0</span>
+                  <span id="beranda-siswa-p" class="px-2.5 py-0.5 rounded-lg bg-rose-50 text-rose-700 font-bold">Perempuan: 0</span>
+                  <span id="beranda-total-rombel" class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-bold">0 Rombel</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daftar Wali Kelas & Rombongan Belajar -->
+          <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+              <div>
+                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">Daftar Wali Kelas &amp; Rombongan Belajar</h3>
+                <p class="text-xs text-slate-500">Data wali kelas dan jumlah siswa per kelas dari Google Sheets. Ketuk kelas untuk langsung mengisi nilai.</p>
+              </div>
+              <button type="button" onclick="navigateToSection('nilai')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition self-start sm:self-auto">
+                Mulai Input Nilai →
+              </button>
+            </div>
+
+            <div id="beranda-walikelas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- HALAMAN 2: MATERI PELAJARAN (CAPAIAN KOMPETENSI)                  -->
+        <!-- ================================================================= -->
+        <section id="section-materi" class="hidden space-y-5">
+          <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold mb-1">CAPAIAN KOMPETENSI PER KELAS</span>
+                <h2 class="font-display font-extrabold text-slate-900 text-lg sm:text-xl">Input Materi Pelajaran</h2>
+                <p class="text-xs text-slate-500">Pilih semester, kelas, dan mata pelajaran. Materi yang Anda masukkan tersimpan khusus untuk kelas tersebut dan dirangkai otomatis menjadi deskripsi rapor.</p>
+              </div>
+              <button type="button" onclick="saveSubjectGradesToCloud()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-emerald-200 flex items-center gap-2 self-start sm:self-auto">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span>Simpan Materi ke Sheets</span>
+              </button>
+            </div>
+
+            <!-- Pilihan Semester, Kelas & Mapel (Sinkron dengan Halaman Input Nilai) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">1. Semester</label>
+                <select id="materi-select-semester" onchange="syncSelectorsFromMateri()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none">
+                  <option value="1">Semester 1 (Ganjil)</option>
+                  <option value="2">Semester 2 (Genap)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">2. Kelas / Rombel</label>
+                <select id="materi-select-class" onchange="syncSelectorsFromMateri()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none"></select>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label class="block text-xs font-bold text-slate-700 mb-1">3. Mata Pelajaran</label>
+                <select id="materi-select-subject" onchange="syncSelectorsFromMateri()" class="w-full px-3 py-2.5 rounded-xl border border-indigo-300 bg-indigo-50/60 font-bold text-xs sm:text-sm text-indigo-950 focus:ring-2 focus:ring-indigo-500 outline-none"></select>
+              </div>
+            </div>
+
+            <!-- Form Tambah Materi -->
+            <form onsubmit="event.preventDefault(); addMateriItem();" class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <input type="text" id="new-materi-input" placeholder="Ketik pokok materi pelajaran (contoh: Operasi hitung bilangan bulat dan pecahan)..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+              <button type="submit" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition shrink-0">
+                + Tambah Materi
+              </button>
+            </form>
+
+            <!-- Daftar Materi Tersimpan -->
+            <div class="space-y-2 pt-1">
+              <div class="flex items-center justify-between">
+                <h3 id="cp-section-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Daftar Materi Tersimpan</h3>
+                <button type="button" onclick="toggleCpPreviewBox()" class="text-xs font-bold text-indigo-600 hover:underline">
+                  Sembunyikan / Tampilkan Pratinjau Deskripsi
+                </button>
+              </div>
+              <div id="materi-list-box" class="space-y-2"></div>
+            </div>
+
+            <!-- Pratinjau 3 Tingkatan Deskripsi Otomatis -->
+            <div id="cp-tiers-preview-box" class="pt-4 border-t border-slate-100 space-y-2.5">
+              <div class="text-xs font-extrabold text-slate-700">Pratinjau Otomatis Kalimat Rapor (3 Tingkatan Nilai):</div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200 space-y-1">
+                  <div id="tier1-label" class="text-xs font-extrabold text-rose-700">Nilai 0 – 40</div>
+                  <p id="tier1-text" class="text-xs text-slate-800 leading-relaxed"></p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1">
+                  <div id="tier2-label" class="text-xs font-extrabold text-amber-800">Nilai 41 – 75</div>
+                  <p id="tier2-text" class="text-xs text-slate-800 leading-relaxed"></p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-1">
+                  <div id="tier3-label" class="text-xs font-extrabold text-emerald-800">Nilai 76 – 100</div>
+                  <p id="tier3-text" class="text-xs text-slate-800 leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- HALAMAN 3: INPUT NILAI SISWA                                      -->
+        <!-- ================================================================= -->
+        <section id="section-nilai" class="hidden space-y-4 sm:space-y-5">
+          <!-- Filter Semester, Kelas & Mata Pelajaran -->
+          <div class="bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+              <div>
+                <h2 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">Pilih Kelas &amp; Mata Pelajaran</h2>
+                <p class="text-xs text-slate-500">Perubahan nilai hanya disimpan untuk <strong>Kelas</strong> dan <strong>Mata Pelajaran</strong> yang dipilih.</p>
+              </div>
+              <div class="hidden md:flex items-center gap-2 shrink-0">
+                <button type="button" onclick="navigateToSection('materi')" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">
+                  Atur Materi CP
+                </button>
+                <button type="button" id="btn-save-top" onclick="saveSubjectGradesToCloud()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-emerald-200 flex items-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                  <span>Simpan Nilai ke Google Sheets</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
+              <div>
+                <label class="block text-[11px] sm:text-xs font-bold text-slate-700 mb-1">1. Semester</label>
+                <select id="select-semester" onchange="onFilterChanged()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none">
+                  <option value="1">Semester 1 (Ganjil)</option>
+                  <option value="2">Semester 2 (Genap)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] sm:text-xs font-bold text-slate-700 mb-1">2. Kelas / Rombel</label>
+                <select id="select-class" onchange="onFilterChanged()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none"></select>
+              </div>
+
+              <div class="col-span-2 sm:col-span-1">
+                <label class="block text-[11px] sm:text-xs font-bold text-slate-700 mb-1">3. Mata Pelajaran</label>
+                <select id="select-subject" onchange="onFilterChanged()" class="w-full px-3 py-2.5 rounded-xl border border-indigo-300 bg-indigo-50/60 font-bold text-xs sm:text-sm text-indigo-950 focus:ring-2 focus:ring-indigo-500 outline-none"></select>
+              </div>
+            </div>
+
+            <div class="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs text-slate-600">
+              <span id="formula-weights-text">Rumus Bobot Sekolah: Harian 40% • UTS 20% • UAS 25% • Praktik 15%</span>
+              <span id="formula-ranges-text" class="font-bold text-indigo-700">Rentang Deskripsi: 0–40 | 41–75 | 76–100</span>
+            </div>
+          </div>
+
+          <!-- Header Daftar Siswa & Kontrol Tampilan -->
+          <div class="bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div>
+                <h3 id="grades-table-title" class="font-display font-extrabold text-slate-900 text-base">Daftar Nilai Siswa</h3>
+                <p class="text-xs text-slate-500">Isi nilai 0–100; Nilai Akhir dan Capaian Kompetensi dihitung otomatis.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="text-xs font-semibold text-slate-600 flex items-center gap-1.5 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                  <span>Kolom BAB:</span>
+                  <select id="global-bab-count" onchange="applyBabCountToClass(this.value)" class="font-bold text-indigo-700 bg-transparent outline-none">
+                    <option value="2">2 BAB</option>
+                    <option value="3">3 BAB</option>
+                    <option value="4" selected>4 BAB</option>
+                    <option value="5">5 BAB</option>
+                    <option value="6">6 BAB</option>
+                    <option value="7">7 BAB</option>
+                    <option value="8">8 BAB</option>
+                  </select>
+                </label>
+
+                <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                  <button type="button" id="view-mode-cards-btn" onclick="setGradeViewMode('cards')" class="px-3 py-1 rounded-lg text-xs font-bold transition">
+                    Kartu HP
+                  </button>
+                  <button type="button" id="view-mode-table-btn" onclick="setGradeViewMode('table')" class="px-3 py-1 rounded-lg text-xs font-bold transition">
+                    Tabel
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pencarian & Filter Status -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2 border-t border-slate-100">
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <input type="search" id="student-search-input" oninput="onStudentSearchInput(this.value)" placeholder="Cari nama atau NIS siswa..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+              <div class="flex items-center gap-1.5 overflow-x-auto">
+                <button type="button" id="filter-status-all" onclick="setStudentFilterStatus('all')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shrink-0 transition">Semua</button>
+                <button type="button" id="filter-status-incomplete" onclick="setStudentFilterStatus('incomplete')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold shrink-0 transition">Belum Diisi</button>
+                <button type="button" id="filter-status-complete" onclick="setStudentFilterStatus('complete')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold shrink-0 transition">Sudah Diisi</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tampilan Kartu Mobile-First -->
+          <div id="grades-cards-container" class="space-y-3"></div>
+
+          <!-- Tampilan Tabel Spreadsheet -->
+          <div id="grades-table-wrapper" class="hidden bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr id="grades-table-head" class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500"></tr>
+                </thead>
+                <tbody id="grades-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bar Simpan Bawah Desktop -->
+          <div class="hidden md:flex bg-white rounded-3xl border border-slate-200/90 px-5 py-4 items-center justify-between gap-3 shadow-xs">
+            <div id="unsaved-status-text" class="text-xs text-slate-500">
+              Pastikan menekan tombol simpan setelah selesai menginput nilai.
+            </div>
+            <button type="button" id="btn-save-bottom" onclick="saveSubjectGradesToCloud()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-emerald-200/70 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span>Simpan Nilai ke Google Sheets</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- HALAMAN 4: PENGATURAN (LINK APPS SCRIPT, BAGIKAN, ANDROID)        -->
+        <!-- ================================================================= -->
+        <section id="section-pengaturan" class="hidden space-y-5">
+          <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-5">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-extrabold mb-1">KONFIGURASI &amp; DISTRIBUSI</span>
+              <h2 class="font-display font-extrabold text-slate-900 text-lg sm:text-xl">Pengaturan Aplikasi</h2>
+              <p class="text-xs text-slate-500">Kelola koneksi Google Apps Script, bagikan link otomatis ke guru mapel, atau pasang aplikasi di Android.</p>
+            </div>
+
+            <!-- 1. Ubah Link Google Apps Script -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">1. Ubah Link Google Apps Script</h3>
+                  <p class="text-xs text-slate-500">Tempelkan URL Web App dari deployment Google Apps Script sekolah Anda.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input type="url" id="inside-script-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+                <button type="button" onclick="saveInsideScriptUrl()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition shrink-0">
+                  Simpan &amp; Hubungkan
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Bagikan ke Guru Mapel -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Salin Link ke Guru -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 flex flex-col justify-between gap-4">
+                <div class="space-y-1.5">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                  </div>
+                  <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">2. Salin Link ke Guru</h3>
+                  <p class="text-xs text-slate-600 leading-relaxed">Salin tautan otomatis yang sudah terhubung ke server sekolah. Saat guru membuka tautan ini, cukup memasukkan <strong>Kata Sandi</strong> saja.</p>
+                </div>
+                <button type="button" onclick="copyShareableTeacherLink()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs">
+                  Salin Link Guru Sekarang
+                </button>
+              </div>
+
+              <!-- Unduh File Siap Bagikan -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 flex flex-col justify-between gap-4">
+                <div class="space-y-1.5">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                  </div>
+                  <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">3. Unduh File Siap Bagikan</h3>
+                  <p class="text-xs text-slate-600 leading-relaxed">Unduh file HTML mandiri dengan link Google Apps Script tertanam permanen di dalamnya untuk dikirim ke grup WhatsApp guru.</p>
+                </div>
+                <button type="button" onclick="downloadPreconfiguredHtml()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
+                  Unduh File HTML Siap Pakai
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Pasang di Android -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/70 border border-sky-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-sky-600 text-white flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">4. Pasang di Layar Utama HP Android</h3>
+                  <p class="text-xs text-slate-600 leading-relaxed">Jadikan Portal Guru Mapel sebagai aplikasi Android layar penuh dengan ikon sekolah di layar utama HP.</p>
+                </div>
+              </div>
+              <button type="button" onclick="openInstallGuideModal()" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shrink-0 shadow-xs">
+                Pasang di Android
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BILAH NAVIGASI BAWAH KHUSUS HP ANDROID (BOTTOM NAVIGATION BAR)         -->
+  <!-- ===================================================================== -->
+  <nav id="mobile-bottom-nav" class="hidden lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 safe-bottom-bar shadow-[0_-6px_24px_-6px_rgba(15,23,42,0.12)] app-fixed-chrome">
+    <!-- Bar Simpan Cepat saat berada di Tab Input Nilai -->
+    <div id="mobile-quick-save-strip" class="hidden px-3.5 py-2 bg-indigo-50/95 border-b border-indigo-100 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div id="mob-progress-label" class="text-[11px] font-extrabold text-indigo-950 truncate">Terisi 0/0 Siswa</div>
+        <div id="mob-unsaved-label" class="text-[10px] text-slate-600 truncate">Siap menyimpan nilai</div>
+      </div>
+      <button type="button" onclick="saveSubjectGradesToCloud()" class="px-3.5 py-2 rounded-xl bg-emerald-600 active:bg-emerald-700 text-white text-xs font-extrabold transition shadow-xs flex items-center gap-1.5 shrink-0">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+        <span>Simpan Nilai</span>
+      </button>
+    </div>
+
+    <!-- 4 Menu Utama Bawah -->
+    <div class="grid grid-cols-4 gap-1 px-2 pt-1.5">
+      <button type="button" data-nav="beranda" onclick="navigateToSection('beranda')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+        <span>Beranda</span>
+      </button>
+
+      <button type="button" data-nav="materi" onclick="navigateToSection('materi')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+        <span>Materi</span>
+      </button>
+
+      <button type="button" data-nav="nilai" onclick="navigateToSection('nilai')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+        <span>Input Nilai</span>
+      </button>
+
+      <button type="button" data-nav="pengaturan" onclick="navigateToSection('pengaturan')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+        <span>Pengaturan</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- LACI SIDEBAR MOBILE (DRAWER MENU SAMPING UNTUK HP)                    -->
+  <!-- ===================================================================== -->
+  <div id="mobile-drawer-overlay" onclick="closeMobileDrawer()" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs">
+    <div onclick="event.stopPropagation()" class="w-72 max-w-[82vw] h-full bg-white p-5 flex flex-col justify-between shadow-2xl">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="drawer-logo-box" class="w-12 h-12 flex items-center justify-center shrink-0">
+              <svg class="w-12 h-12 logo-transparent" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 14h52l22 22v66a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="#4f46e5"/>
+                <path d="M76 14v22h22" fill="#a5b4fc"/>
+                <rect x="28" y="48" width="48" height="8" rx="4" fill="#ffffff"/>
+                <rect x="28" y="64" width="34" height="8" rx="4" fill="#e0e7ff"/>
+                <circle cx="86" cy="86" r="22" fill="#10b981"/>
+                <path d="M76 86l7 7 14-14" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div id="drawer-school-title" class="font-display font-extrabold text-slate-900 text-sm truncate">Portal Guru Mapel</div>
+              <div class="text-[11px] text-emerald-600 font-bold">Terhubung Sheets</div>
+            </div>
+          </div>
+          <button type="button" onclick="closeMobileDrawer()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+
+        <nav class="space-y-1.5">
+          <button type="button" data-nav="beranda" onclick="navigateToSection('beranda'); closeMobileDrawer();" class="drawer-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition text-left">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            <span>Beranda</span>
+          </button>
+          <button type="button" data-nav="materi" onclick="navigateToSection('materi'); closeMobileDrawer();" class="drawer-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition text-left">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            <span>Materi</span>
+          </button>
+          <button type="button" data-nav="nilai" onclick="navigateToSection('nilai'); closeMobileDrawer();" class="drawer-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition text-left">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+            <span>Input Nilai</span>
+          </button>
+          <button type="button" data-nav="pengaturan" onclick="navigateToSection('pengaturan'); closeMobileDrawer();" class="drawer-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition text-left">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 space-y-2">
+        <button type="button" onclick="closeMobileDrawer(); loadDataFromCloud(true);" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+          Muat Ulang Data
+        </button>
+        <button type="button" onclick="closeMobileDrawer(); lockPortalSession();" class="w-full py-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">
+          Keluar &amp; Kunci
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL SETUP URL SERVER (HANYA JIKA URL BELUM ADA SAMA SEKALI)          -->
+  <!-- ===================================================================== -->
+  <div id="setup-server-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-sheet-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-display font-bold text-base text-slate-900">Atur Link Google Apps Script</h3>
+        <button type="button" onclick="closeSetupServerModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); saveSetupServerModal();" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">URL Web App Google Apps Script</label>
+          <input type="url" id="setup-modal-url" required placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+          <p class="text-[11px] text-slate-400 mt-1">Tersimpan otomatis di perangkat ini setelah diisi.</p>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeSetupServerModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Simpan Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PANDUAN PASANG APLIKASI DI HP ANDROID / IPHONE                   -->
+  <!-- ===================================================================== -->
+  <div id="install-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-sheet-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-slate-900">Pasang di Layar Utama HP</h3>
+            <p class="text-[11px] text-slate-500">Buka Portal Guru Mapel layaknya aplikasi Android</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeInstallGuideModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto text-xs text-slate-600">
+        <div id="native-install-box" class="hidden p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2.5">
+          <p class="font-bold text-indigo-950">Perangkat Anda mendukung pemasangan otomatis 1-sentuhan:</p>
+          <button type="button" onclick="triggerNativeInstallPrompt()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-xs">
+            + Pasang Aplikasi Sekarang
+          </button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <div class="font-bold text-slate-900 flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px]">ANDROID (Google Chrome)</span>
+          </div>
+          <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
+            <li>Buka aplikasi ini di browser <strong>Google Chrome</strong> pada HP Android.</li>
+            <li>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas Chrome.</li>
+            <li>Pilih <strong>"Tambahkan ke layar utama"</strong> atau <strong>"Instal aplikasi"</strong>.</li>
+            <li>Ketuk <strong>Instal / Tambahkan</strong>. Ikon sekolah akan muncul di layar utama HP Anda.</li>
+          </ol>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <div class="font-bold text-slate-900 flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 text-[10px]">iPHONE / iPAD (Safari)</span>
+          </div>
+          <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
+            <li>Buka tautan ini di browser <strong>Safari</strong>.</li>
+            <li>Ketuk ikon <strong>Bagikan (Share)</strong> di bagian bawah, lalu pilih <strong>"Tambah ke Layar Utama"</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY LOADING                                                       -->
+  <!-- ===================================================================== -->
+  <div id="loading-overlay" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/45 backdrop-blur-xs">
+    <div class="bg-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3.5 border border-slate-200">
+      <svg class="w-6 h-6 text-indigo-600 animate-spin" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+      </svg>
+      <div>
+        <div id="loading-title" class="text-sm font-bold text-slate-900">Menghubungkan ke Google Sheets...</div>
+        <div class="text-xs text-slate-500">Mohon tunggu sebentar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFIKASI                                                      -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-24 lg:bottom-6 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIKA JAVASCRIPT LENGKAP                                             -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // URL GOOGLE APPS SCRIPT TERTANAM OTOMATIS
+    // =========================================================================
+    const DEFAULT_SCRIPT_URL = '';
+    const PORTAL_CONN_KEY = 'erapor_guru_portal_conn_v3';
+
+    let connConfig = {
+      scriptUrl: DEFAULT_SCRIPT_URL,
+      pin: ''
+    };
+
+    let schoolData = null;
+    let activeSection = 'beranda';
+    let activeBabCount = 4;
+    let hasUnsavedChanges = false;
+    let gradeViewMode = window.innerWidth < 768 ? 'cards' : 'table';
+    let studentSearchQuery = '';
+    let studentFilterStatus = 'all';
+    let deferredInstallPrompt = null;
+    let cachedCleanLogoUrl = '';
+
+    // -------------------------------------------------------------------------
+    // UTILITAS UMUM
+    // -------------------------------------------------------------------------
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white';
+      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-rose-200' : 'bg-emerald-400'} shrink-0"></span>
+        <span>${escapeHTML(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 300);
+      }, 3400);
+    }
+
+    function setLoading(visible, title = 'Memproses data...') {
+      const overlay = document.getElementById('loading-overlay');
+      const titleEl = document.getElementById('loading-title');
+      if (titleEl) titleEl.textContent = title;
+      if (overlay) {
+        if (visible) {
+          overlay.classList.remove('hidden');
+          overlay.classList.add('flex');
+        } else {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // PENGHAPUS BACKGROUND PUTIH LOGO & PERBESAR LOGO DI SELURUH TAMPILAN
+    // -------------------------------------------------------------------------
+    function removeWhiteBackgroundFromImage(src) {
+      return new Promise((resolve) => {
+        if (!src) {
+          resolve('');
+          return;
+        }
+        const img = new Image();
+        if (!src.startsWith('data:')) {
+          img.crossOrigin = 'anonymous';
+        }
+        img.onload = () => {
+          try {
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            if (!w || !h) {
+              resolve(src);
+              return;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const data = imgData.data;
+
+            for (let i = 0; i < data.length; i += 4) {
+              const r = data[i];
+              const g = data[i + 1];
+              const b = data[i + 2];
+              const a = data[i + 3];
+              if (a === 0) continue;
+
+              // Piksel putih murni dibuat transparan total
+              if (r >= 242 && g >= 242 && b >= 242) {
+                data[i + 3] = 0;
+              } else if (r >= 224 && g >= 224 && b >= 224) {
+                // Transisi tepi halus agar logo tidak bergerigi
+                const avg = (r + g + b) / 3;
+                const factor = Math.max(0, Math.min(1, (242 - avg) / 18));
+                data[i + 3] = Math.round(a * factor);
+              }
+            }
+
+            ctx.putImageData(imgData, 0, 0);
+            resolve(canvas.toDataURL('image/png'));
+          } catch (e) {
+            // Jika gambar eksternal tanpa header CORS, kembalikan URL asli
+            resolve(src);
+          }
+        };
+        img.onerror = () => resolve(src);
+        img.src = src;
+      });
+    }
+
+    async function applySchoolLogoEverywhere(rawLogoUrl) {
+      if (!rawLogoUrl) return;
+      const cleanUrl = await removeWhiteBackgroundFromImage(rawLogoUrl);
+      cachedCleanLogoUrl = cleanUrl || rawLogoUrl;
+
+      const favEl = document.getElementById('portal-favicon');
+      const appleEl = document.getElementById('portal-apple-icon');
+      if (favEl) {
+        favEl.type = 'image/png';
+        favEl.href = cachedCleanLogoUrl;
+      }
+      if (appleEl) {
+        appleEl.href = cachedCleanLogoUrl;
+      }
+
+      // 1. Logo Header (Besar tanpa kotak putih)
+      const headerIcon = document.getElementById('header-app-icon');
+      if (headerIcon) {
+        headerIcon.innerHTML = `<img src="${cachedCleanLogoUrl}" alt="Logo Sekolah" class="w-12 h-12 sm:w-14 sm:h-14 logo-transparent" />`;
+      }
+
+      // 2. Logo Halaman Masuk (Besar tanpa kotak putih)
+      const loginLogo = document.getElementById('login-logo-container');
+      if (loginLogo) {
+        loginLogo.innerHTML = `<img src="${cachedCleanLogoUrl}" alt="Logo Sekolah" class="w-24 h-24 sm:w-28 sm:h-28 logo-transparent logo-blend-clean" />`;
+      }
+
+      // 3. Logo Sidebar Desktop (Besar tanpa kotak putih)
+      const sidebarLogo = document.getElementById('sidebar-logo-box');
+      if (sidebarLogo) {
+        sidebarLogo.innerHTML = `<img src="${cachedCleanLogoUrl}" alt="Logo Sekolah" class="w-16 h-16 logo-transparent logo-blend-clean" />`;
+      }
+
+      // 4. Logo Drawer Mobile (Besar tanpa kotak putih)
+      const drawerLogo = document.getElementById('drawer-logo-box');
+      if (drawerLogo) {
+        drawerLogo.innerHTML = `<img src="${cachedCleanLogoUrl}" alt="Logo Sekolah" class="w-12 h-12 logo-transparent logo-blend-clean" />`;
+      }
+
+      // 5. Logo Profil Sekolah di Halaman Beranda (Extra Besar tanpa kotak putih)
+      const berandaLogo = document.getElementById('beranda-logo-container');
+      if (berandaLogo) {
+        berandaLogo.innerHTML = `<img src="${cachedCleanLogoUrl}" alt="Logo Sekolah" class="w-28 h-28 sm:w-32 sm:h-32 logo-transparent logo-blend-clean" />`;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // KEYPAD & KATA SANDI LOGIN
+    // -------------------------------------------------------------------------
+    function togglePasswordVisibility(inputId) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function toggleQuickKeypad() {
+      const box = document.getElementById('touch-keypad-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function appendPinDigit(digit) {
+      const inp = document.getElementById('landing-pin');
+      if (!inp) return;
+      inp.value = String(inp.value || '') + String(digit);
+      inp.focus();
+    }
+
+    function backspacePinDigit() {
+      const inp = document.getElementById('landing-pin');
+      if (!inp) return;
+      inp.value = String(inp.value || '').slice(0, -1);
+    }
+
+    function clearPinInput() {
+      const inp = document.getElementById('landing-pin');
+      if (!inp) return;
+      inp.value = '';
+      inp.focus();
+    }
+
+    // -------------------------------------------------------------------------
+    // KONEKSI GOOGLE APPS SCRIPT & NAVIGASI SIDEBAR
+    // -------------------------------------------------------------------------
+    function detectHostedAppsScriptUrl() {
+      try {
+        const loc = window.location;
+        if (loc.hostname === 'script.google.com' || loc.hostname.endsWith('.googleusercontent.com')) {
+          return loc.href.split('?')[0].split('#')[0];
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function loadSavedConnection() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const paramUrl = (params.get('url') || '').trim();
+        const paramPin = (params.get('pin') || '').trim();
+        const hostedUrl = detectHostedAppsScriptUrl();
+
+        let storedUrl = '';
+        const raw = localStorage.getItem(PORTAL_CONN_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          storedUrl = (parsed.scriptUrl || '').trim();
+        }
+
+        const resolvedUrl = paramUrl || (DEFAULT_SCRIPT_URL || '').trim() || hostedUrl || storedUrl;
+        connConfig.scriptUrl = resolvedUrl;
+        connConfig.pin = paramPin;
+
+        if (resolvedUrl) {
+          localStorage.setItem(PORTAL_CONN_KEY, JSON.stringify({ scriptUrl: resolvedUrl }));
+        }
+      } catch (e) {
+        console.error('Gagal membaca konfigurasi koneksi:', e);
+      }
+      updateAppShellState();
+    }
+
+    function saveServerUrlOnly(url) {
+      connConfig.scriptUrl = (url || '').trim();
+      try {
+        localStorage.setItem(PORTAL_CONN_KEY, JSON.stringify({ scriptUrl: connConfig.scriptUrl }));
+      } catch (e) {}
+      const insideInp = document.getElementById('inside-script-url');
+      if (insideInp) insideInp.value = connConfig.scriptUrl;
+      updateAppShellState();
+    }
+
+    function updateAppShellState() {
+      const hasUrl = Boolean(connConfig.scriptUrl && connConfig.scriptUrl.startsWith('https://script.google.com/'));
+      const isLoggedIn = Boolean(hasUrl && schoolData);
+
+      const loginScreen = document.getElementById('login-screen');
+      const appShell = document.getElementById('app-shell');
+      const mobileBottomNav = document.getElementById('mobile-bottom-nav');
+      const btnDrawer = document.getElementById('btn-mobile-drawer');
+      const btnReload = document.getElementById('btn-reload-cloud');
+      const btnLock = document.getElementById('btn-lock-portal');
+      const missingHint = document.getElementById('missing-url-hint');
+      const readyPill = document.getElementById('server-ready-pill');
+      const readyText = document.getElementById('server-ready-text');
+
+      if (missingHint) {
+        if (hasUrl) missingHint.classList.add('hidden');
+        else missingHint.classList.remove('hidden');
+      }
+
+      if (readyPill && readyText) {
+        if (hasUrl) {
+          readyPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold';
+          readyText.textContent = 'Terhubung Otomatis ke Google Sheets';
+        } else {
+          readyPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold';
+          readyText.textContent = 'Link Server Belum Diatur';
+        }
+      }
+
+      if (isLoggedIn) {
+        if (loginScreen) loginScreen.classList.add('hidden');
+        if (appShell) appShell.classList.remove('hidden');
+        if (mobileBottomNav) mobileBottomNav.classList.remove('hidden');
+        if (btnDrawer) btnDrawer.classList.remove('hidden');
+        if (btnReload) btnReload.classList.remove('hidden');
+        if (btnLock) btnLock.classList.remove('hidden');
+      } else {
+        if (loginScreen) loginScreen.classList.remove('hidden');
+        if (appShell) appShell.classList.add('hidden');
+        if (mobileBottomNav) mobileBottomNav.classList.add('hidden');
+        if (btnDrawer) btnDrawer.classList.add('hidden');
+        if (btnReload) btnReload.classList.add('hidden');
+        if (btnLock) btnLock.classList.add('hidden');
+      }
+    }
+
+    function navigateToSection(sectionName) {
+      const valid = ['beranda', 'materi', 'nilai', 'pengaturan'];
+      activeSection = valid.includes(sectionName) ? sectionName : 'beranda';
+
+      valid.forEach(sec => {
+        const el = document.getElementById(`section-${sec}`);
+        if (el) {
+          if (sec === activeSection) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        }
+      });
+
+      // Perbarui gaya tombol Sidebar Desktop & Drawer Mobile
+      document.querySelectorAll('.sidebar-nav-btn, .drawer-nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        if (target === activeSection) {
+          btn.className = btn.className.includes('drawer-nav-btn')
+            ? 'drawer-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-extrabold bg-indigo-600 text-white shadow-sm transition text-left'
+            : 'sidebar-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl text-sm font-extrabold bg-indigo-600 text-white shadow-md shadow-indigo-200 transition text-left';
+        } else {
+          btn.className = btn.className.includes('drawer-nav-btn')
+            ? 'drawer-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition text-left'
+            : 'sidebar-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition text-left';
+        }
+      });
+
+      // Perbarui gaya tombol Bottom Nav Android
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        btn.className = target === activeSection
+          ? 'mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold text-indigo-700 bg-indigo-50 transition'
+          : 'mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-slate-500 hover:text-slate-800 transition';
+      });
+
+      // Tampilkan strip simpan cepat hanya di halaman Input Nilai
+      const quickSaveStrip = document.getElementById('mobile-quick-save-strip');
+      if (quickSaveStrip) {
+        if (activeSection === 'nilai') quickSaveStrip.classList.remove('hidden');
+        else quickSaveStrip.classList.add('hidden');
+      }
+
+      if (activeSection === 'pengaturan') {
+        const insideInp = document.getElementById('inside-script-url');
+        if (insideInp) insideInp.value = connConfig.scriptUrl || '';
+      }
+
+      const mainScroll = document.getElementById('main-scroll-container');
+      if (mainScroll) mainScroll.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMobileDrawer() {
+      const overlay = document.getElementById('mobile-drawer-overlay');
+      if (overlay) overlay.classList.remove('hidden');
+    }
+
+    function closeMobileDrawer() {
+      const overlay = document.getElementById('mobile-drawer-overlay');
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    function openSetupServerModal() {
+      const modal = document.getElementById('setup-server-modal');
+      const inp = document.getElementById('setup-modal-url');
+      if (inp) inp.value = connConfig.scriptUrl || '';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeSetupServerModal() {
+      const modal = document.getElementById('setup-server-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function saveSetupServerModal() {
+      const inp = document.getElementById('setup-modal-url');
+      const url = (inp ? inp.value : '').trim();
+      if (!url || !url.startsWith('https://script.google.com/')) {
+        showToast('Masukkan URL Web App Google Apps Script yang valid.', 'error');
+        return;
+      }
+      saveServerUrlOnly(url);
+      closeSetupServerModal();
+      showToast('Link server tersimpan. Silakan masukkan Kata Sandi.');
+    }
+
+    async function saveInsideScriptUrl() {
+      const inp = document.getElementById('inside-script-url');
+      const url = (inp ? inp.value : '').trim();
+      if (!url || !url.startsWith('https://script.google.com/')) {
+        showToast('Masukkan URL Web App Google Apps Script yang valid.', 'error');
+        return;
+      }
+      saveServerUrlOnly(url);
+      if (connConfig.pin) {
+        await loadDataFromCloud(true);
+      } else {
+        showToast('Link Google Apps Script berhasil disimpan.');
+      }
+    }
+
+    function lockPortalSession() {
+      schoolData = null;
+      connConfig.pin = '';
+      hasUnsavedChanges = false;
+      const pinInp = document.getElementById('landing-pin');
+      const errEl = document.getElementById('login-error-msg');
+      if (pinInp) pinInp.value = '';
+      if (errEl) errEl.classList.add('hidden');
+      updateAppShellState();
+      showToast('Portal dikunci. Masukkan kata sandi untuk masuk kembali.');
+    }
+
+    async function submitLoginForm() {
+      const pinInp = document.getElementById('landing-pin');
+      const pinVal = (pinInp ? pinInp.value : '').trim();
+      const errEl = document.getElementById('login-error-msg');
+      if (errEl) errEl.classList.add('hidden');
+
+      if (!connConfig.scriptUrl || !connConfig.scriptUrl.startsWith('https://script.google.com/')) {
+        openSetupServerModal();
+        showToast('Atur link Google Apps Script terlebih dahulu.', 'error');
+        return;
+      }
+
+      if (!pinVal) {
+        showToast('Masukkan Kata Sandi / PIN Sekolah terlebih dahulu.', 'error');
+        if (pinInp) pinInp.focus();
+        return;
+      }
+
+      connConfig.pin = pinVal;
+      await loadDataFromCloud(true);
+    }
+
+    // -------------------------------------------------------------------------
+    // MEMUAT DATA DARI GOOGLE APPS SCRIPT
+    // -------------------------------------------------------------------------
+    async function loadDataFromCloud(notify = false) {
+      if (!connConfig.scriptUrl || !connConfig.pin) return;
+      const errEl = document.getElementById('login-error-msg');
+      const pinInp = document.getElementById('landing-pin');
+      if (errEl) errEl.classList.add('hidden');
+
+      setLoading(true, 'Memverifikasi kata sandi & memuat data sekolah...');
+      try {
+        const cleanPin = String(connConfig.pin || '').trim();
+        const sep = connConfig.scriptUrl.includes('?') ? '&' : '?';
+        const reqUrl = `${connConfig.scriptUrl}${sep}action=load&pin=${encodeURIComponent(cleanPin)}&t=${Date.now()}`;
+        const res = await fetch(reqUrl, { method: 'GET' });
+
+        if (!res.ok) {
+          schoolData = null;
+          const httpMsg = `Server Google Apps Script merespons kode ${res.status}. Periksa kembali URL Web App Anda.`;
+          if (errEl) {
+            errEl.textContent = httpMsg;
+            errEl.classList.remove('hidden');
+          }
+          showToast(httpMsg, 'error');
+          updateAppShellState();
+          return;
+        }
+
+        const json = await res.json();
+
+        if (!json || json.status !== 'ok') {
+          schoolData = null;
+          connConfig.pin = '';
+          const serverMsg = (json && json.message) || 'PIN Keamanan tidak sesuai.';
+          const friendlyMsg = `${serverMsg} Pastikan kata sandi sama dengan PIN Keamanan di E-Rapor / Google Sheets sekolah Anda.`;
+          if (errEl) {
+            errEl.textContent = friendlyMsg;
+            errEl.classList.remove('hidden');
+          }
+          if (pinInp) {
+            pinInp.focus();
+            pinInp.select();
+          }
+          showToast(serverMsg, 'error');
+          updateAppShellState();
+          return;
+        }
+
+        if (!json.data || !Array.isArray(json.data.students) || !Array.isArray(json.data.subjects)) {
+          schoolData = null;
+          const emptyMsg = 'Database Google Sheets masih kosong. Pastikan Admin/Wali Kelas sudah menyimpan data sekolah.';
+          if (errEl) {
+            errEl.textContent = emptyMsg;
+            errEl.classList.remove('hidden');
+          }
+          showToast(emptyMsg, 'error');
+          updateAppShellState();
+          return;
+        }
+
+        schoolData = json.data;
+        if (!schoolData.gradeWeights) schoolData.gradeWeights = { harian: 40, uts: 20, uas: 25, praktik: 15 };
+        if (!schoolData.gradeRanges) schoolData.gradeRanges = { tier1Max: 40, tier2Max: 75 };
+        if (!schoolData.cpTemplates) schoolData.cpTemplates = { '1': {}, '2': {} };
+        if (!Array.isArray(schoolData.classes) || schoolData.classes.length === 0) {
+          const uniqueClasses = [...new Set(schoolData.students.map(s => s.kelas || 'VII-A'))];
+          schoolData.classes = uniqueClasses.map((k, i) => ({ id: 'cls-' + i, nama: k }));
+        }
+
+        const sch = schoolData.school || {};
+        const schoolTitle = sch.namaRapor || sch.nama || 'Portal Guru Mapel';
+        const headerSchool = document.getElementById('header-school-name');
+        const sideTitle = document.getElementById('sidebar-school-title');
+        const drawerTitle = document.getElementById('drawer-school-title');
+
+        if (headerSchool) headerSchool.textContent = `${schoolTitle} • TA ${sch.tahunAjaran || '-'}`;
+        if (sideTitle) sideTitle.textContent = schoolTitle;
+        if (drawerTitle) drawerTitle.textContent = schoolTitle;
+
+        const rawLogo = sch.logoKanan || sch.logoSekolah || sch.logo || sch.logoKiri || '';
+        if (rawLogo) {
+          await applySchoolLogoEverywhere(rawLogo);
+        }
+
+        setupPwaManifestAndInstall();
+        populateFilters();
+        hasUnsavedChanges = false;
+        updateAppShellState();
+        renderBerandaSection();
+        renderWorkspace();
+        navigateToSection(activeSection || 'beranda');
+
+        if (notify) showToast('Berhasil masuk! Data sekolah dan kelas siap digunakan.');
+      } catch (err) {
+        schoolData = null;
+        const netMsg = 'Gagal terhubung ke server Google Sheets. Periksa koneksi internet atau URL Web App Anda.';
+        if (errEl) {
+          errEl.textContent = netMsg;
+          errEl.classList.remove('hidden');
+        }
+        showToast(netMsg, 'error');
+        updateAppShellState();
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN BERANDA (PROFIL SEKOLAH, KEPSEK, WALI KELAS, JUMLAH SISWA)
+    // -------------------------------------------------------------------------
+    function renderBerandaSection() {
+      if (!schoolData) return;
+      const sch = schoolData.school || {};
+      const students = Array.isArray(schoolData.students) ? schoolData.students : [];
+      const classes = Array.isArray(schoolData.classes) ? schoolData.classes : [];
+
+      const namaSekolah = sch.namaRapor || sch.nama || 'Nama Sekolah Belum Diatur';
+      const npsn = sch.npsn || '-';
+      const alamatParts = [sch.alamat, sch.desa || sch.kelurahan, sch.kecamatan, sch.kabupaten || sch.kota, sch.provinsi]
+        .filter(Boolean);
+      const alamatLengkap = alamatParts.length > 0 ? alamatParts.join(', ') : 'Alamat sekolah belum diisi di pengaturan sekolah.';
+
+      const elName = document.getElementById('beranda-school-name');
+      const elNpsn = document.getElementById('beranda-npsn-badge');
+      const elAddr = document.getElementById('beranda-school-address');
+      const elTa = document.getElementById('beranda-tahun-ajaran');
+      const elSem = document.getElementById('beranda-semester-aktif');
+
+      if (elName) elName.textContent = namaSekolah;
+      if (elNpsn) elNpsn.textContent = `NPSN: ${npsn}`;
+      if (elAddr) elAddr.textContent = alamatLengkap;
+      if (elTa) elTa.textContent = `Tahun Ajaran: ${sch.tahunAjaran || '-'}`;
+      if (elSem) elSem.textContent = `Semester Aktif: ${sch.semester || '1'}`;
+
+      // Kepala Sekolah
+      const kepsekNama = sch.kepalaSekolah || sch.kepsek || sch.namaKepsek || 'Belum diatur';
+      const kepsekNip = sch.nipKepalaSekolah || sch.nipKepsek || sch.nip || '-';
+      const elKepsek = document.getElementById('beranda-kepsek-nama');
+      const elKepsekNip = document.getElementById('beranda-kepsek-nip');
+      if (elKepsek) elKepsek.textContent = kepsekNama;
+      if (elKepsekNip) elKepsekNip.textContent = `NIP: ${kepsekNip}`;
+
+      // Jumlah Siswa & Rincian Gender
+      let countL = 0;
+      let countP = 0;
+      students.forEach(s => {
+        const g = String(s.jk || s.jenisKelamin || s.gender || '').trim().toUpperCase();
+        if (g === 'L' || g.startsWith('LAKI')) countL++;
+        else if (g === 'P' || g.startsWith('PEREMPUAN')) countP++;
+      });
+
+      const elTotalSiswa = document.getElementById('beranda-total-siswa');
+      const elSiswaL = document.getElementById('beranda-siswa-l');
+      const elSiswaP = document.getElementById('beranda-siswa-p');
+      const elTotalRombel = document.getElementById('beranda-total-rombel');
+
+      if (elTotalSiswa) elTotalSiswa.textContent = String(students.length);
+      if (elSiswaL) elSiswaL.textContent = `Laki-laki: ${countL}`;
+      if (elSiswaP) elSiswaP.textContent = `Perempuan: ${countP}`;
+      if (elTotalRombel) elTotalRombel.textContent = `${classes.length} Rombel`;
+
+      // Daftar Wali Kelas per Rombel
+      const grid = document.getElementById('beranda-walikelas-grid');
+      if (!grid) return;
+
+      if (classes.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400">Belum ada data kelas/rombel di Google Sheets.</div>`;
+        return;
+      }
+
+      grid.innerHTML = classes.map(cls => {
+        const kelasName = cls.nama || cls.name || '-';
+        const classStudents = students.filter(s => String(s.kelas || '').trim().toLowerCase() === String(kelasName).trim().toLowerCase());
+        const waliNama = cls.waliKelas || cls.wali || cls.guru || cls.teacher || (schoolData.waliKelas && schoolData.waliKelas[kelasName]) || 'Belum diatur';
+        const waliNip = cls.nipWaliKelas || cls.nipWali || cls.nip || '';
+
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/50 border border-slate-200/80 hover:border-indigo-200 transition flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Kelas ${escapeHTML(kelasName)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-[11px] font-bold">${classStudents.length} Siswa</span>
+              </div>
+              <div class="pt-1">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Wali Kelas</div>
+                <div class="font-bold text-slate-900 text-sm leading-snug break-words">${escapeHTML(waliNama)}</div>
+                ${waliNip ? `<div class="text-[11px] text-slate-500">NIP: ${escapeHTML(waliNip)}</div>` : ''}
+              </div>
+            </div>
+            <button type="button" onclick="jumpToClassGrades('${escapeHTML(kelasName)}')" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-xs font-bold transition">
+              Input Nilai Kelas ${escapeHTML(kelasName)} →
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function jumpToClassGrades(kelasName) {
+      const clsSel = document.getElementById('select-class');
+      const matClsSel = document.getElementById('materi-select-class');
+      if (clsSel) clsSel.value = kelasName;
+      if (matClsSel) matClsSel.value = kelasName;
+      renderWorkspace();
+      navigateToSection('nilai');
+    }
+
+    // -------------------------------------------------------------------------
+    // FILTER SEMESTER, KELAS & MATA PELAJARAN
+    // -------------------------------------------------------------------------
+    function populateFilters() {
+      if (!schoolData) return;
+
+      const defaultSem = (schoolData.school && String(schoolData.school.semester || '').startsWith('2')) ? '2' : '1';
+      const semSel = document.getElementById('select-semester');
+      const matSemSel = document.getElementById('materi-select-semester');
+      if (semSel) semSel.value = defaultSem;
+      if (matSemSel) matSemSel.value = defaultSem;
+
+      const classOptions = schoolData.classes
+        .map(c => `<option value="${escapeHTML(c.nama)}">Kelas ${escapeHTML(c.nama)}</option>`)
+        .join('');
+
+      const clsSel = document.getElementById('select-class');
+      const matClsSel = document.getElementById('materi-select-class');
+      if (clsSel) {
+        const prevCls = clsSel.value;
+        clsSel.innerHTML = classOptions;
+        if (prevCls && schoolData.classes.some(c => c.nama === prevCls)) {
+          clsSel.value = prevCls;
+        }
+      }
+      if (matClsSel && clsSel) {
+        matClsSel.innerHTML = classOptions;
+        matClsSel.value = clsSel.value;
+      }
+
+      const subOptions = schoolData.subjects
+        .map(s => `<option value="${escapeHTML(s.id)}">${escapeHTML(s.nama)}</option>`)
+        .join('');
+
+      const subSel = document.getElementById('select-subject');
+      const matSubSel = document.getElementById('materi-select-subject');
+      if (subSel) {
+        const prevSub = subSel.value;
+        subSel.innerHTML = subOptions;
+        if (prevSub && schoolData.subjects.some(s => s.id === prevSub)) {
+          subSel.value = prevSub;
+        }
+      }
+      if (matSubSel && subSel) {
+        matSubSel.innerHTML = subOptions;
+        matSubSel.value = subSel.value;
+      }
+
+      const w = schoolData.gradeWeights;
+      const r = schoolData.gradeRanges;
+      const wEl = document.getElementById('formula-weights-text');
+      const rEl = document.getElementById('formula-ranges-text');
+      if (wEl) wEl.textContent = `Rumus Bobot Sekolah: Harian ${w.harian}% • UTS ${w.uts}% • UAS ${w.uas}% • Praktik ${w.praktik}%`;
+      if (rEl) rEl.textContent = `Rentang Deskripsi: 0–${r.tier1Max} | ${r.tier1Max + 1}–${r.tier2Max} | ${r.tier2Max + 1}–100`;
+    }
+
+    function syncSelectorsFromMateri() {
+      const matSem = document.getElementById('materi-select-semester');
+      const matCls = document.getElementById('materi-select-class');
+      const matSub = document.getElementById('materi-select-subject');
+      const valSem = document.getElementById('select-semester');
+      const valCls = document.getElementById('select-class');
+      const valSub = document.getElementById('select-subject');
+      if (matSem && valSem) valSem.value = matSem.value;
+      if (matCls && valCls) valCls.value = matCls.value;
+      if (matSub && valSub) valSub.value = matSub.value;
+      renderWorkspace();
+    }
+
+    function getSelectedContext() {
+      const semester = (document.getElementById('select-semester') || {}).value || '1';
+      const kelas = (document.getElementById('select-class') || {}).value || '';
+      const subjectId = (document.getElementById('select-subject') || {}).value || '';
+      const subjectObj = (schoolData.subjects || []).find(s => s.id === subjectId);
+      return { semester, kelas, subjectId, subjectObj };
+    }
+
+    function onFilterChanged() {
+      const { semester, kelas, subjectId } = getSelectedContext();
+      const matSem = document.getElementById('materi-select-semester');
+      const matCls = document.getElementById('materi-select-class');
+      const matSub = document.getElementById('materi-select-subject');
+      if (matSem) matSem.value = semester;
+      if (matCls) matCls.value = kelas;
+      if (matSub) matSub.value = subjectId;
+      renderWorkspace();
+    }
+
+    // -------------------------------------------------------------------------
+    // LOGIKA MATERI (CAPAIAN KOMPETENSI PER KELAS) & PERHITUNGAN NILAI
+    // -------------------------------------------------------------------------
+    function ensureRootCpSubject(semester, subjectId) {
+      if (!schoolData.cpTemplates) schoolData.cpTemplates = { '1': {}, '2': {} };
+      if (!schoolData.cpTemplates[semester]) schoolData.cpTemplates[semester] = {};
+      if (!schoolData.cpTemplates[semester][subjectId] || typeof schoolData.cpTemplates[semester][subjectId] !== 'object') {
+        schoolData.cpTemplates[semester][subjectId] = { list: [], byClass: {} };
+      }
+      const root = schoolData.cpTemplates[semester][subjectId];
+      if (!Array.isArray(root.list)) root.list = [];
+      if (!root.byClass || typeof root.byClass !== 'object') {
+        root.byClass = {};
+      }
+      return root;
+    }
+
+    function ensureCpConfig(semester, kelas, subjectId) {
+      const root = ensureRootCpSubject(semester, subjectId);
+      const classKey = String(kelas || 'DEFAULT').trim();
+      const hasAnyByClass = Object.keys(root.byClass).length > 0;
+
+      if (!root.byClass[classKey]) {
+        if (!hasAnyByClass && root.list.length > 0) {
+          root.byClass[classKey] = {
+            list: root.list.map(item => ({ ...item }))
+          };
+        } else {
+          root.byClass[classKey] = { list: [] };
+        }
+      }
+      if (!Array.isArray(root.byClass[classKey].list)) {
+        root.byClass[classKey].list = [];
+      }
+      return root.byClass[classKey];
+    }
+
+    function ensureStudentGradeObj(stu, semester, subjectId) {
+      if (!stu.semesters) stu.semesters = {};
+      if (!stu.semesters[semester]) stu.semesters[semester] = {};
+      if (!stu.semesters[semester].grades) stu.semesters[semester].grades = {};
+      if (!stu.semesters[semester].grades[subjectId]) {
+        stu.semesters[semester].grades[subjectId] = {
+          babCount: activeBabCount,
+          babScores: ['', '', '', '', '', '', '', '', '', ''],
+          uts: '',
+          uas: '',
+          praktik: '',
+          nilaiAkhir: ''
+        };
+      }
+      const g = stu.semesters[semester].grades[subjectId];
+      if (!Array.isArray(g.babScores)) g.babScores = ['', '', '', '', '', '', '', '', '', ''];
+      while (g.babScores.length < 10) g.babScores.push('');
+      return g;
+    }
+
+    function formatMateriListIndonesian(list) {
+      const cleaned = (list || [])
+        .map(item => String(item.desc || '').trim().replace(/[.]+$/g, ''))
+        .filter(Boolean);
+      if (cleaned.length === 0) return '';
+      if (cleaned.length === 1) return cleaned[0];
+      if (cleaned.length === 2) return `${cleaned[0]} dan ${cleaned[1]}`;
+      return `${cleaned.slice(0, -1).join(', ')}, dan ${cleaned[cleaned.length - 1]}`;
+    }
+
+    function buildAutoTierDescriptions(semester, kelas, subjectId) {
+      const cfg = ensureCpConfig(semester, kelas, subjectId);
+      const joinedMateri = formatMateriListIndonesian(cfg.list);
+      if (!joinedMateri) {
+        return {
+          tier1: 'Perlu bimbingan intensif mengenai materi yang diajarkan pada semester ini.',
+          tier2: 'Menunjukkan penguasaan yang cukup baik, namun masih perlu peningkatan mengenai materi yang diajarkan pada semester ini.',
+          tier3: 'Menunjukkan penguasaan yang sangat baik mengenai materi yang diajarkan pada semester ini.'
+        };
+      }
+      return {
+        tier1: `Perlu bimbingan intensif mengenai materi ${joinedMateri}.`,
+        tier2: `Menunjukkan penguasaan yang cukup baik, namun masih perlu peningkatan mengenai materi ${joinedMateri}.`,
+        tier3: `Menunjukkan penguasaan yang sangat baik mengenai materi ${joinedMateri}.`
+      };
+    }
+
+    function getScoreTier(score) {
+      const r = schoolData.gradeRanges || { tier1Max: 40, tier2Max: 75 };
+      const val = Number(score);
+      if (isNaN(val)) return 3;
+      if (val <= Number(r.tier1Max)) return 1;
+      if (val <= Number(r.tier2Max)) return 2;
+      return 3;
+    }
+
+    function calculateFinalScore(gradeObj) {
+      const w = schoolData.gradeWeights || { harian: 40, uts: 20, uas: 25, praktik: 15 };
+      const count = Math.min(10, Math.max(1, Number(activeBabCount) || 4));
+      const validBabs = [];
+      for (let i = 0; i < count; i++) {
+        const v = gradeObj.babScores[i];
+        if (v !== '' && v !== null && v !== undefined && !isNaN(Number(v))) {
+          validBabs.push(Number(v));
+        }
+      }
+      const hasHarian = validBabs.length > 0;
+      const avgHarian = hasHarian ? (validBabs.reduce((a, b) => a + b, 0) / validBabs.length) : 0;
+
+      const hasUts = gradeObj.uts !== '' && gradeObj.uts !== null && !isNaN(Number(gradeObj.uts));
+      const hasUas = gradeObj.uas !== '' && gradeObj.uas !== null && !isNaN(Number(gradeObj.uas));
+      const hasPrak = gradeObj.praktik !== '' && gradeObj.praktik !== null && !isNaN(Number(gradeObj.praktik));
+
+      if (!hasHarian && !hasUts && !hasUas && !hasPrak) return '';
+
+      let weightedSum = 0;
+      let totalWeightUsed = 0;
+      if (hasHarian && w.harian > 0) { weightedSum += avgHarian * w.harian; totalWeightUsed += w.harian; }
+      if (hasUts && w.uts > 0) { weightedSum += Number(gradeObj.uts) * w.uts; totalWeightUsed += w.uts; }
+      if (hasUas && w.uas > 0) { weightedSum += Number(gradeObj.uas) * w.uas; totalWeightUsed += w.uas; }
+      if (hasPrak && w.praktik > 0) { weightedSum += Number(gradeObj.praktik) * w.praktik; totalWeightUsed += w.praktik; }
+
+      if (totalWeightUsed === 0) return '';
+      return Math.round(weightedSum / totalWeightUsed);
+    }
+
+    function renderWorkspace() {
+      if (!schoolData) return;
+      const { semester, kelas, subjectId, subjectObj } = getSelectedContext();
+      const subName = subjectObj ? subjectObj.nama : 'Mata Pelajaran';
+
+      const classStudents = schoolData.students.filter(s => (s.kelas || '').trim().toLowerCase() === kelas.trim().toLowerCase());
+      const existingBabCount = classStudents
+        .map(s => s.semesters && s.semesters[semester] && s.semesters[semester].grades && s.semesters[semester].grades[subjectId] && s.semesters[semester].grades[subjectId].babCount)
+        .find(c => Number(c) >= 2 && Number(c) <= 8);
+      if (existingBabCount) {
+        activeBabCount = Number(existingBabCount);
+        const babSelect = document.getElementById('global-bab-count');
+        if (babSelect) babSelect.value = String(activeBabCount);
+      }
+
+      const cpTitle = document.getElementById('cp-section-title');
+      if (cpTitle) cpTitle.textContent = `Daftar Materi • ${subName} • Kelas ${kelas} • Semester ${semester}`;
+
+      const tblTitle = document.getElementById('grades-table-title');
+      if (tblTitle) tblTitle.textContent = `Daftar Nilai Kelas ${kelas} — ${subName} (Semester ${semester})`;
+
+      updateViewModeUI();
+      renderCpSection(semester, kelas, subjectId);
+      renderStudentsGradeTable(semester, kelas, subjectId);
+      updateProgressSummary();
+    }
+
+    function renderCpSection(semester, kelas, subjectId) {
+      const cfg = ensureCpConfig(semester, kelas, subjectId);
+      const cpBadge = document.getElementById('sidebar-badge-materi');
+      if (cpBadge) cpBadge.textContent = String(cfg.list.length);
+
+      const listBox = document.getElementById('materi-list-box');
+      if (listBox) {
+        if (cfg.list.length === 0) {
+          listBox.innerHTML = `<p class="text-xs text-slate-400 italic py-3 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200">Belum ada pokok materi pelajaran yang ditambahkan untuk <strong>Kelas ${escapeHTML(kelas)}</strong> pada semester ini.</p>`;
+        } else {
+          listBox.innerHTML = cfg.list.map((item, idx) => `
+            <div class="flex items-start justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="text-xs sm:text-sm">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-[11px] mr-2">Materi ${idx + 1}</span>
+                <span class="text-slate-800 font-medium">${escapeHTML(item.desc)}</span>
+              </div>
+              <button type="button" onclick="deleteMateriItem('${item.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold shrink-0 transition">
+                Hapus
+              </button>
+            </div>
+          `).join('');
+        }
+      }
+
+      const r = schoolData.gradeRanges || { tier1Max: 40, tier2Max: 75 };
+      const autoDesc = buildAutoTierDescriptions(semester, kelas, subjectId);
+      const t1Label = document.getElementById('tier1-label');
+      const t1Text = document.getElementById('tier1-text');
+      const t2Label = document.getElementById('tier2-label');
+      const t2Text = document.getElementById('tier2-text');
+      const t3Label = document.getElementById('tier3-label');
+      const t3Text = document.getElementById('tier3-text');
+
+      if (t1Label) t1Label.textContent = `Nilai 0 – ${r.tier1Max}`;
+      if (t1Text) t1Text.textContent = autoDesc.tier1;
+      if (t2Label) t2Label.textContent = `Nilai ${Number(r.tier1Max) + 1} – ${r.tier2Max}`;
+      if (t2Text) t2Text.textContent = autoDesc.tier2;
+      if (t3Label) t3Label.textContent = `Nilai ${Number(r.tier2Max) + 1} – 100`;
+      if (t3Text) t3Text.textContent = autoDesc.tier3;
+    }
+
+    function addMateriItem() {
+      const input = document.getElementById('new-materi-input');
+      const text = input ? input.value.trim() : '';
+      if (!text) return;
+
+      const { semester, kelas, subjectId } = getSelectedContext();
+      const cfg = ensureCpConfig(semester, kelas, subjectId);
+      cfg.list.push({
+        id: 'cp-' + Date.now(),
+        code: `Materi ${cfg.list.length + 1}`,
+        desc: text
+      });
+
+      if (input) input.value = '';
+      markUnsaved();
+      renderCpSection(semester, kelas, subjectId);
+      renderStudentsGradeTable(semester, kelas, subjectId);
+      showToast(`Materi pelajaran untuk Kelas ${kelas} berhasil ditambahkan.`);
+    }
+
+    function deleteMateriItem(cpId) {
+      const { semester, kelas, subjectId } = getSelectedContext();
+      const cfg = ensureCpConfig(semester, kelas, subjectId);
+      cfg.list = cfg.list.filter(item => item.id !== cpId);
+      markUnsaved();
+      renderCpSection(semester, kelas, subjectId);
+      renderStudentsGradeTable(semester, kelas, subjectId);
+      showToast(`Materi pelajaran Kelas ${kelas} dihapus.`);
+    }
+
+    function toggleCpPreviewBox() {
+      const box = document.getElementById('cp-tiers-preview-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // TAMPILAN INPUT NILAI (KARTU HP & TABEL)
+    // -------------------------------------------------------------------------
+    function setGradeViewMode(mode) {
+      gradeViewMode = mode === 'table' ? 'table' : 'cards';
+      updateViewModeUI();
+    }
+
+    function updateViewModeUI() {
+      const btnCards = document.getElementById('view-mode-cards-btn');
+      const btnTable = document.getElementById('view-mode-table-btn');
+      const cardsEl = document.getElementById('grades-cards-container');
+      const tableWrap = document.getElementById('grades-table-wrapper');
+
+      if (btnCards && btnTable) {
+        btnCards.className = gradeViewMode === 'cards'
+          ? 'px-3 py-1 rounded-lg bg-white text-indigo-700 shadow-2xs text-xs font-bold transition'
+          : 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-bold transition';
+        btnTable.className = gradeViewMode === 'table'
+          ? 'px-3 py-1 rounded-lg bg-white text-indigo-700 shadow-2xs text-xs font-bold transition'
+          : 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-bold transition';
+      }
+
+      if (cardsEl && tableWrap) {
+        if (gradeViewMode === 'cards') {
+          cardsEl.classList.remove('hidden');
+          tableWrap.classList.add('hidden');
+        } else {
+          cardsEl.classList.add('hidden');
+          tableWrap.classList.remove('hidden');
+        }
+      }
+    }
+
+    function onStudentSearchInput(val) {
+      studentSearchQuery = String(val || '').trim().toLowerCase();
+      const { semester, kelas, subjectId } = getSelectedContext();
+      renderStudentsGradeTable(semester, kelas, subjectId);
+    }
+
+    function setStudentFilterStatus(status) {
+      studentFilterStatus = status || 'all';
+      ['all', 'incomplete', 'complete'].forEach(st => {
+        const btn = document.getElementById(`filter-status-${st}`);
+        if (btn) {
+          btn.className = studentFilterStatus === st
+            ? 'px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shrink-0 transition'
+            : 'px-3 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold shrink-0 transition';
+        }
+      });
+      const { semester, kelas, subjectId } = getSelectedContext();
+      renderStudentsGradeTable(semester, kelas, subjectId);
+    }
+
+    function applyBabCountToClass(val) {
+      activeBabCount = Math.min(8, Math.max(2, Number(val) || 4));
+      const { semester, kelas, subjectId } = getSelectedContext();
+      const classStudents = schoolData.students.filter(s => (s.kelas || '').trim().toLowerCase() === kelas.trim().toLowerCase());
+      classStudents.forEach(stu => {
+        const g = ensureStudentGradeObj(stu, semester, subjectId);
+        g.babCount = activeBabCount;
+        g.nilaiAkhir = calculateFinalScore(g);
+      });
+      markUnsaved();
+      renderStudentsGradeTable(semester, kelas, subjectId);
+    }
+
+    function updateProgressSummary() {
+      if (!schoolData) return;
+      const { semester, kelas, subjectId } = getSelectedContext();
+      const classStudents = schoolData.students.filter(s => (s.kelas || '').trim().toLowerCase() === kelas.trim().toLowerCase());
+      const total = classStudents.length;
+      const filled = classStudents.filter(stu => {
+        const g = ensureStudentGradeObj(stu, semester, subjectId);
+        return g.nilaiAkhir !== '' && g.nilaiAkhir !== null && !isNaN(Number(g.nilaiAkhir));
+      }).length;
+
+      const sideBadge = document.getElementById('sidebar-badge-nilai');
+      if (sideBadge) sideBadge.textContent = `${filled}/${total}`;
+
+      const mobLabel = document.getElementById('mob-progress-label');
+      if (mobLabel) mobLabel.textContent = `Terisi ${filled}/${total} Siswa`;
+    }
+
+    function handleGradeKeydown(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        const inputs = Array.from(document.querySelectorAll('.grade-score-input'));
+        const idx = inputs.indexOf(event.target);
+        if (idx >= 0 && idx + 1 < inputs.length) {
+          inputs[idx + 1].focus();
+          inputs[idx + 1].select();
+        }
+      }
+    }
+
+    function focusNextStudentCard(nextIdx) {
+      const nextInput = document.querySelector(`[data-card-index="${nextIdx}"] input`);
+      if (nextInput) {
+        nextInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        nextInput.focus();
+      }
+    }
+
+    function renderStudentsGradeTable(semester, kelas, subjectId) {
+      const thead = document.getElementById('grades-table-head');
+      const tbody = document.getElementById('grades-table-body');
+      const cardsContainer = document.getElementById('grades-cards-container');
+      if (!thead || !tbody || !cardsContainer) return;
+
+      const allClassStudents = schoolData.students.filter(s => (s.kelas || '').trim().toLowerCase() === kelas.trim().toLowerCase());
+      const filteredStudents = allClassStudents.filter(stu => {
+        if (studentSearchQuery) {
+          const matchName = String(stu.nama || '').toLowerCase().includes(studentSearchQuery);
+          const matchNis = String(stu.nis || '').toLowerCase().includes(studentSearchQuery);
+          if (!matchName && !matchNis) return false;
+        }
+        if (studentFilterStatus !== 'all') {
+          const g = ensureStudentGradeObj(stu, semester, subjectId);
+          const hasFinal = g.nilaiAkhir !== '' && g.nilaiAkhir !== null && !isNaN(Number(g.nilaiAkhir));
+          if (studentFilterStatus === 'complete' && !hasFinal) return false;
+          if (studentFilterStatus === 'incomplete' && hasFinal) return false;
+        }
+        return true;
+      });
+
+      const babHeaders = Array.from({ length: activeBabCount })
+        .map((_, i) => `<th class="py-3 px-1.5 text-center w-14">BAB ${i + 1}</th>`)
+        .join('');
+
+      thead.innerHTML = `
+        <th class="py-3 px-3 w-10 text-center">No</th>
+        <th class="py-3 px-3 min-w-[180px]">Nama Peserta Didik</th>
+        ${babHeaders}
+        <th class="py-3 px-1.5 text-center w-16">UTS</th>
+        <th class="py-3 px-1.5 text-center w-16">UAS</th>
+        <th class="py-3 px-1.5 text-center w-16">Praktik</th>
+        <th class="py-3 px-3 text-center w-20 bg-indigo-50/70 text-indigo-900">Nilai Akhir</th>
+        <th class="py-3 px-3 min-w-[230px]">Pratinjau Capaian Kompetensi</th>
+      `;
+
+      if (filteredStudents.length === 0) {
+        const emptyMsg = allClassStudents.length === 0
+          ? `Belum ada peserta didik terdaftar pada kelas <strong>${escapeHTML(kelas)}</strong>.`
+          : `Tidak ada siswa yang cocok dengan pencarian/filter saat ini.`;
+        tbody.innerHTML = `<tr><td colspan="${7 + activeBabCount}" class="py-10 text-center text-slate-400">${emptyMsg}</td></tr>`;
+        cardsContainer.innerHTML = `<div class="bg-white rounded-3xl border border-slate-200/80 p-8 text-center text-xs sm:text-sm text-slate-400">${emptyMsg}</div>`;
+        updateProgressSummary();
+        return;
+      }
+
+      const autoDesc = buildAutoTierDescriptions(semester, kelas, subjectId);
+
+      // 1. Render Kartu Mobile-First
+      cardsContainer.innerHTML = filteredStudents.map((stu, idx) => {
+        const g = ensureStudentGradeObj(stu, semester, subjectId);
+        const finalVal = g.nilaiAkhir !== '' && g.nilaiAkhir !== null && !isNaN(Number(g.nilaiAkhir)) ? Number(g.nilaiAkhir) : '';
+        const tier = finalVal !== '' ? getScoreTier(finalVal) : 3;
+        const badgeCls = finalVal === ''
+          ? 'bg-slate-100 text-slate-400'
+          : (tier === 1 ? 'bg-rose-100 text-rose-700' : (tier === 2 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'));
+        const borderAccent = finalVal === ''
+          ? 'border-l-slate-300'
+          : (tier === 1 ? 'border-l-rose-500' : (tier === 2 ? 'border-l-amber-500' : 'border-l-emerald-500'));
+        const descPreview = finalVal === ''
+          ? 'Isi salah satu nilai di atas untuk melihat deskripsi otomatis rapor.'
+          : (tier === 1 ? autoDesc.tier1 : (tier === 2 ? autoDesc.tier2 : autoDesc.tier3));
+
+        const babMobileGrid = Array.from({ length: activeBabCount }).map((_, bIdx) => `
+          <div>
+            <label class="block text-[10px] font-bold text-slate-500 text-center mb-1">BAB ${bIdx + 1}</label>
+            <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="100" placeholder="-"
+              value="${g.babScores[bIdx] !== '' && g.babScores[bIdx] !== undefined ? g.babScores[bIdx] : ''}"
+              oninput="handleScoreEdit('${stu.id}', 'bab', ${bIdx}, this.value)"
+              onkeydown="handleGradeKeydown(event)"
+              class="grade-score-input w-full h-11 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white text-center text-sm font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none" />
+          </div>
+        `).join('');
+
+        return `
+          <div id="student-card-${stu.id}" data-card-index="${idx}" class="bg-white rounded-3xl border border-slate-200/90 border-l-4 ${borderAccent} p-4 shadow-xs space-y-3.5 transition">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-xl bg-indigo-50 text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-slate-900 text-sm leading-snug break-words">${escapeHTML(stu.nama)}</h4>
+                  <p class="text-[11px] text-slate-400">NIS: ${escapeHTML(stu.nis || '-')}</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Nilai Akhir</div>
+                <span id="card-final-${stu.id}" class="inline-flex items-center justify-center min-w-[3.25rem] px-2.5 py-1 rounded-xl text-base font-extrabold ${badgeCls}">
+                  ${finalVal !== '' ? finalVal : '-'}
+                </span>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold text-slate-600">Nilai Harian (BAB)</div>
+              <div class="grid grid-cols-4 gap-2">${babMobileGrid}</div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 pt-1">
+              <div>
+                <label class="block text-[11px] font-bold text-indigo-700 text-center mb-1">UTS</label>
+                <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="100" placeholder="-"
+                  value="${g.uts !== '' && g.uts !== undefined ? g.uts : ''}"
+                  oninput="handleScoreEdit('${stu.id}', 'uts', 0, this.value)"
+                  onkeydown="handleGradeKeydown(event)"
+                  class="grade-score-input w-full h-11 rounded-xl border border-indigo-200 bg-indigo-50/40 focus:bg-white text-center text-sm font-extrabold text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-indigo-700 text-center mb-1">UAS</label>
+                <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="100" placeholder="-"
+                  value="${g.uas !== '' && g.uas !== undefined ? g.uas : ''}"
+                  oninput="handleScoreEdit('${stu.id}', 'uas', 0, this.value)"
+                  onkeydown="handleGradeKeydown(event)"
+                  class="grade-score-input w-full h-11 rounded-xl border border-indigo-200 bg-indigo-50/40 focus:bg-white text-center text-sm font-extrabold text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-indigo-700 text-center mb-1">Praktik</label>
+                <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="100" placeholder="-"
+                  value="${g.praktik !== '' && g.praktik !== undefined ? g.praktik : ''}"
+                  oninput="handleScoreEdit('${stu.id}', 'praktik', 0, this.value)"
+                  onkeydown="handleGradeKeydown(event)"
+                  class="grade-score-input w-full h-11 rounded-xl border border-indigo-200 bg-indigo-50/40 focus:bg-white text-center text-sm font-extrabold text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-100 flex items-end justify-between gap-2.5">
+              <p id="card-desc-${stu.id}" class="text-[11px] text-slate-500 leading-relaxed flex-1">${escapeHTML(descPreview)}</p>
+              ${idx < filteredStudents.length - 1 ? `
+                <button type="button" onclick="focusNextStudentCard(${idx + 1})" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-[11px] font-bold shrink-0 transition">
+                  Berikutnya ↓
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 2. Render Tabel Spreadsheet
+      tbody.innerHTML = filteredStudents.map((stu, idx) => {
+        const g = ensureStudentGradeObj(stu, semester, subjectId);
+        const babCells = Array.from({ length: activeBabCount }).map((_, bIdx) => `
+          <td class="py-2.5 px-1 text-center">
+            <input type="number" inputmode="numeric" min="0" max="100" value="${g.babScores[bIdx] !== '' && g.babScores[bIdx] !== undefined ? g.babScores[bIdx] : ''}"
+              oninput="handleScoreEdit('${stu.id}', 'bab', ${bIdx}, this.value)"
+              class="w-12 px-1 py-1.5 rounded-lg border border-slate-300 text-center text-xs font-semibold focus:ring-2 focus:ring-indigo-500 outline-none" />
+          </td>
+        `).join('');
+
+        const finalVal = g.nilaiAkhir !== '' && g.nilaiAkhir !== null && !isNaN(Number(g.nilaiAkhir)) ? Number(g.nilaiAkhir) : '';
+        const tier = finalVal !== '' ? getScoreTier(finalVal) : 3;
+        const badgeCls = finalVal === ''
+          ? 'bg-slate-100 text-slate-400'
+          : (tier === 1 ? 'bg-rose-100 text-rose-700' : (tier === 2 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'));
+        const descPreview = finalVal === ''
+          ? '-'
+          : (tier === 1 ? autoDesc.tier1 : (tier === 2 ? autoDesc.tier2 : autoDesc.tier3));
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-2.5 px-3 text-center font-semibold text-slate-500 text-xs">${idx + 1}</td>
+            <td class="py-2.5 px-3">
+              <div class="font-bold text-slate-900 text-xs sm:text-sm">${escapeHTML(stu.nama)}</div>
+              <div class="text-[11px] text-slate-400">NIS: ${escapeHTML(stu.nis || '-')}</div>
+            </td>
+            ${babCells}
+            <td class="py-2.5 px-1 text-center">
+              <input type="number" inputmode="numeric" min="0" max="100" value="${g.uts !== '' && g.uts !== undefined ? g.uts : ''}"
+                oninput="handleScoreEdit('${stu.id}', 'uts', 0, this.value)"
+                class="w-13 px-1 py-1.5 rounded-lg border border-slate-300 text-center text-xs font-semibold focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </td>
+            <td class="py-2.5 px-1 text-center">
+              <input type="number" inputmode="numeric" min="0" max="100" value="${g.uas !== '' && g.uas !== undefined ? g.uas : ''}"
+                oninput="handleScoreEdit('${stu.id}', 'uas', 0, this.value)"
+                class="w-13 px-1 py-1.5 rounded-lg border border-slate-300 text-center text-xs font-semibold focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </td>
+            <td class="py-2.5 px-1 text-center">
+              <input type="number" inputmode="numeric" min="0" max="100" value="${g.praktik !== '' && g.praktik !== undefined ? g.praktik : ''}"
+                oninput="handleScoreEdit('${stu.id}', 'praktik', 0, this.value)"
+                class="w-13 px-1 py-1.5 rounded-lg border border-slate-300 text-center text-xs font-semibold focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </td>
+            <td class="py-2.5 px-3 text-center bg-indigo-50/30">
+              <span id="final-cell-${stu.id}" class="inline-flex items-center justify-center w-12 py-1.5 rounded-xl text-sm font-extrabold ${badgeCls}">
+                ${finalVal !== '' ? finalVal : '-'}
+              </span>
+            </td>
+            <td id="desc-cell-${stu.id}" class="py-2.5 px-3 text-[11px] text-slate-600 leading-snug">${escapeHTML(descPreview)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      updateProgressSummary();
+    }
+
+    function handleScoreEdit(studentId, type, babIdx, rawVal) {
+      const { semester, kelas, subjectId } = getSelectedContext();
+      const stu = schoolData.students.find(s => s.id === studentId);
+      if (!stu) return;
+
+      const g = ensureStudentGradeObj(stu, semester, subjectId);
+      g.babCount = activeBabCount;
+      const parsed = rawVal === '' ? '' : Math.min(100, Math.max(0, Number(rawVal)));
+
+      if (type === 'bab') {
+        g.babScores[babIdx] = parsed;
+      } else {
+        g[type] = parsed;
+      }
+
+      g.nilaiAkhir = calculateFinalScore(g);
+      markUnsaved();
+      updateProgressSummary();
+
+      const autoDesc = buildAutoTierDescriptions(semester, kelas, subjectId);
+      const finalVal = g.nilaiAkhir;
+      const tier = finalVal !== '' ? getScoreTier(finalVal) : 3;
+      const colorCls = finalVal === ''
+        ? 'bg-slate-100 text-slate-400'
+        : (tier === 1 ? 'bg-rose-100 text-rose-700' : (tier === 2 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'));
+      const borderAccent = finalVal === ''
+        ? 'border-l-slate-300'
+        : (tier === 1 ? 'border-l-rose-500' : (tier === 2 ? 'border-l-amber-500' : 'border-l-emerald-500'));
+      const descText = finalVal === ''
+        ? '-'
+        : (tier === 1 ? autoDesc.tier1 : (tier === 2 ? autoDesc.tier2 : autoDesc.tier3));
+
+      const cardEl = document.getElementById(`student-card-${studentId}`);
+      if (cardEl) {
+        cardEl.className = `bg-white rounded-3xl border border-slate-200/90 border-l-4 ${borderAccent} p-4 shadow-xs space-y-3.5 transition`;
+      }
+
+      const badge = document.getElementById(`final-cell-${studentId}`);
+      if (badge) {
+        badge.className = `inline-flex items-center justify-center w-12 py-1.5 rounded-xl text-sm font-extrabold ${colorCls}`;
+        badge.textContent = finalVal !== '' ? finalVal : '-';
+      }
+
+      const cardBadge = document.getElementById(`card-final-${studentId}`);
+      if (cardBadge) {
+        cardBadge.className = `inline-flex items-center justify-center min-w-[3.25rem] px-2.5 py-1 rounded-xl text-base font-extrabold ${colorCls}`;
+        cardBadge.textContent = finalVal !== '' ? finalVal : '-';
+      }
+
+      const descCell = document.getElementById(`desc-cell-${studentId}`);
+      if (descCell) descCell.textContent = descText;
+
+      const cardDesc = document.getElementById(`card-desc-${studentId}`);
+      if (cardDesc) {
+        cardDesc.textContent = finalVal === '' ? 'Isi salah satu nilai di atas untuk melihat deskripsi otomatis rapor.' : descText;
+      }
+    }
+
+    function markUnsaved() {
+      hasUnsavedChanges = true;
+      const statusEl = document.getElementById('unsaved-status-text');
+      if (statusEl) {
+        statusEl.innerHTML = '<span class="text-amber-700 font-bold">● Ada perubahan yang belum dikirim ke Google Sheets.</span>';
+      }
+      const mobUnsaved = document.getElementById('mob-unsaved-label');
+      if (mobUnsaved) {
+        mobUnsaved.innerHTML = '<span class="text-amber-700 font-bold">● Belum disimpan ke Cloud</span>';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // SIMPAN NILAI & MATERI KE GOOGLE SHEETS
+    // -------------------------------------------------------------------------
+    async function saveSubjectGradesToCloud() {
+      if (!connConfig.scriptUrl || !schoolData) {
+        showToast('Belum terhubung ke Google Sheets.', 'error');
+        return;
+      }
+
+      const { semester, kelas, subjectId, subjectObj } = getSelectedContext();
+      const classStudents = schoolData.students.filter(s => (s.kelas || '').trim().toLowerCase() === kelas.trim().toLowerCase());
+      const studentGradesPayload = {};
+
+      classStudents.forEach(stu => {
+        const g = ensureStudentGradeObj(stu, semester, subjectId);
+        g.babCount = activeBabCount;
+        g.nilaiAkhir = calculateFinalScore(g);
+        studentGradesPayload[stu.id] = g;
+      });
+
+      const rootCp = ensureRootCpSubject(semester, subjectId);
+      const classCp = ensureCpConfig(semester, kelas, subjectId);
+      rootCp.list = Array.isArray(classCp.list) ? classCp.list.map(item => ({ ...item })) : [];
+      const cpConfigPayload = rootCp;
+
+      setLoading(true, `Menyimpan data ${subjectObj ? subjectObj.nama : ''} Kelas ${kelas} ke Google Sheets...`);
+      try {
+        const res = await fetch(connConfig.scriptUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'saveSubjectGrades',
+            pin: connConfig.pin || '',
+            semester: semester,
+            kelas: kelas,
+            subjectId: subjectId,
+            cpConfig: cpConfigPayload,
+            studentGrades: studentGradesPayload
+          })
+        });
+
+        const json = await res.json();
+        if (!json || json.status !== 'ok') {
+          throw new Error((json && json.message) || 'Gagal menyimpan data ke Google Sheets.');
+        }
+
+        hasUnsavedChanges = false;
+        const savedTime = new Date().toLocaleTimeString('id-ID');
+        const statusEl = document.getElementById('unsaved-status-text');
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-emerald-700 font-bold">● Tersimpan ke Google Sheets (${savedTime}).</span>`;
+        }
+        const mobUnsaved = document.getElementById('mob-unsaved-label');
+        if (mobUnsaved) {
+          mobUnsaved.innerHTML = `<span class="text-emerald-700 font-bold">● Tersimpan (${savedTime})</span>`;
+        }
+        showToast(`Data ${subjectObj ? subjectObj.nama : 'Mapel'} berhasil disimpan ke Google Sheets!`);
+      } catch (err) {
+        console.error('Gagal menyimpan:', err);
+        showToast(`Gagal menyimpan: ${err.message}`, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // FITUR BAGIKAN LINK GURU, UNDUH FILE SIAP PAKAI & INSTALASI ANDROID
+    // -------------------------------------------------------------------------
+    function copyShareableTeacherLink() {
+      if (!connConfig.scriptUrl) {
+        showToast('Link Google Apps Script belum diatur.', 'error');
+        return;
+      }
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const shareUrl = `${baseUrl}?url=${encodeURIComponent(connConfig.scriptUrl)}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = shareUrl;
+      tempInput.style.position = 'fixed';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link Guru tersalin! Saat dibuka guru, otomatis terhubung & cukup masukkan Kata Sandi.');
+      } catch (err) {
+        showToast('Gagal menyalin link otomatis.', 'error');
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    function downloadPreconfiguredHtml() {
+      if (!connConfig.scriptUrl) {
+        showToast('Link Google Apps Script belum diatur.', 'error');
+        return;
+      }
+      try {
+        let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        fullHtml = fullHtml.replace(
+          /const DEFAULT_SCRIPT_URL = ['"][^'"]*['"];/,
+          `const DEFAULT_SCRIPT_URL = '${connConfig.scriptUrl.replace(/'/g, "\\'")}';`
+        );
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const dlUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = 'portal_input_nilai_guru_mapel_siap_pakai.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(dlUrl);
+        showToast('File HTML siap pakai berhasil diunduh!');
+      } catch (err) {
+        console.error('Gagal mengunduh file:', err);
+        showToast('Gagal membuat file unduhan.', 'error');
+      }
+    }
+
+    function setupPwaManifestAndInstall() {
+      const iconHref = cachedCleanLogoUrl
+        || (schoolData && schoolData.school && (schoolData.school.logoKanan || schoolData.school.logoSekolah || schoolData.school.logo))
+        || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M24 14h52l22 22v66a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z' fill='url(%23g)'/%3E%3Cpath d='M76 14v22h22' fill='%23a5b4fc'/%3E%3Crect x='28' y='48' width='48' height='8' rx='4' fill='%23ffffff'/%3E%3Crect x='28' y='64' width='34' height='8' rx='4' fill='%23e0e7ff'/%3E%3Ccircle cx='86' cy='86' r='22' fill='%2310b981'/%3E%3Cpath d='M76 86l7 7 14-14' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+
+      try {
+        const manifestObj = {
+          name: 'Portal Input Nilai Guru Mapel',
+          short_name: 'Nilai Mapel',
+          description: 'Aplikasi Input Nilai Guru Mata Pelajaran E-Rapor Kurikulum Merdeka',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#f1f5f9',
+          theme_color: '#312e81',
+          orientation: 'portrait-primary',
+          icons: [
+            {
+              src: iconHref,
+              sizes: '192x192',
+              type: iconHref.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/png',
+              purpose: 'any maskable'
+            },
+            {
+              src: iconHref,
+              sizes: '512x512',
+              type: iconHref.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        const linkEl = document.getElementById('portal-manifest');
+        if (linkEl) linkEl.href = manifestUrl;
+      } catch (e) {
+        console.error('Gagal membuat manifest PWA:', e);
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const nativeBox = document.getElementById('native-install-box');
+      if (nativeBox) nativeBox.classList.remove('hidden');
+    });
+
+    function openInstallGuideModal() {
+      const modal = document.getElementById('install-guide-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeInstallGuideModal() {
+      const modal = document.getElementById('install-guide-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    async function triggerNativeInstallPrompt() {
+      if (!deferredInstallPrompt) {
+        showToast('Gunakan menu titik tiga Chrome -> Tambahkan ke layar utama.');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        showToast('Aplikasi Portal Guru Mapel dipasang ke Layar Utama HP!');
+      }
+      deferredInstallPrompt = null;
+      closeInstallGuideModal();
+    }
+
+    function detectInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      const isInApp = /FBAN|FBAV|Instagram|Line|WhatsApp|wv\)/i.test(ua);
+      const warnEl = document.getElementById('inapp-browser-warning');
+      if (warnEl && isInApp) {
+        warnEl.classList.remove('hidden');
+      }
+    }
+
+    function setupAndroidViewportLock() {
+      // Mencegah cubit layar (pinch-to-zoom) multi-sentuhan pada Android
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      document.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Mencegah ketuk dua kali (double-tap zoom) di luar kolom input
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', (e) => {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'BUTTON') return;
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          e.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+
+      // Mencegah gesture zoom & pintasan zoom keyboard
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
+        document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) {
+          e.preventDefault();
+        }
+      });
+
+      // Kunci orientasi potret jika dibuka sebagai aplikasi terpasang di Android
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('portrait').catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    // -------------------------------------------------------------------------
+    // INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', async () => {
+      setupAndroidViewportLock();
+      detectInAppBrowser();
+      setupPwaManifestAndInstall();
+      loadSavedConnection();
+
+      if (connConfig.scriptUrl && connConfig.pin) {
+        await loadDataFromCloud(false);
+      } else {
+        const pinInput = document.getElementById('landing-pin');
+        if (pinInput) pinInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
